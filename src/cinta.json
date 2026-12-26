@@ -1,0 +1,88 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200f0000006d616b655453582076302e382e3562",
+   "info": "META TSX.RIPPER = makeTSX v0.8.5b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200900000052554e224341533a22",
+   "info": "META TSX.LOAD = RUN\"CAS:\""
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d4520202020202046000000436f6d616e646f2054726163657220283139383929285a6575732c2044696e616d696329284553295b21206275676765645d5b52554e274341532d275d5b76302e382e35625d",
+   "info": "META TOSEC.NAME = Comando Tracer (1989)(Zeus, Dinamic)(ES)[! bugged][RUN'CAS-'][v0.8.5b]"
+  },
+  {
+   "id": 50,
+   "head": "5b000a000e436f6d616e646f20547261636572010744696e616d696302095a65757320536f667403043139383904026573050467616d650600070008012dff1d4275676765642e2041534320494920626c6f636b20746f6f20736f7274",
+   "info": "ARCHIVE 0x00=Comando Tracer | 0x01=Dinamic | 0x02=Zeus Soft | 0x03=1989 | 0x04=es | 0x05=game | 0x06= | 0x07= | 0x08=- | 0xff=Bugged. ASC II block too sort"
+  },
+  {
+   "id": 75,
+   "head": "0b02b802c06c7005b8022454",
+   "info": "KCS  pause=523ms pilot=27840x696T bit0=1392T bit1=696T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "2b22b802fe1d7005b8022454",
+   "info": "KCS  pause=8747ms pilot=7678x696T bit0=1392T bit1=696T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "5604b902ff777205b9022454",
+   "info": "KCS  pause=1110ms pilot=30719x697T bit0=1394T bit1=697T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "8626b902fe1d7205b9022454",
+   "info": "KCS  pause=9862ms pilot=7678x697T bit0=1394T bit1=697T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "5604ba02ff777405ba022454",
+   "info": "KCS  pause=1110ms pilot=30719x698T bit0=1396T bit1=698T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "5423bb02ff1d7605bb022454",
+   "info": "KCS  pause=9044ms pilot=7679x699T bit0=1398T bit1=699T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "5b04bd02ff777a05bd022454",
+   "info": "KCS  pause=1115ms pilot=30719x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "2820bc02ff1d7805bc022454",
+   "info": "KCS  pause=8232ms pilot=7679x700T bit0=1400T bit1=700T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "5f04bd0201787a05bd022454",
+   "info": "KCS  pause=1119ms pilot=30721x701T bit0=1402T bit1=701T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "9424be02fe1d7c05be022454",
+   "info": "KCS  pause=9364ms pilot=7678x702T bit0=1404T bit1=702T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "5e04be02ff777c05be022454",
+   "info": "KCS  pause=1118ms pilot=30719x702T bit0=1404T bit1=702T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "0000cc02001e9805cc022454",
+   "info": "KCS  pause=0ms pilot=7680x716T bit0=1432T bit1=716T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  }
+ ]
+}

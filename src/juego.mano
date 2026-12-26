@@ -1,0 +1,2817 @@
+# ================================================================ 0x9901: el arranque y el bucle
+B 0x9901 ===== EL PRINCIPIO =====
+B 0x9901 Lo carga el quinto BLOAD y lo arranca 240 DEFUSR=&H9901:A=USR(0). Debajo, en la RAM de la pagina 0, hay una copia de los primeros 6.030 bytes
+B 0x9901 de la BIOS y los sprites (sprites.asm); en la de la pagina 1, los fondos, las letras y la musica (datos.asm). El escenario se arma en un bufer de
+B 0x9901 32 bytes por linea (0x7400-0x7FFF) y se vuelca entero en cada vuelta. Las letras y los rotulos guardan el color como atributos del Spectrum.
+L 0x9901 empieza La direccion de arranque de la cabecera
+9901 nada de interrupciones hasta que la tabla este puesta
+9902 la interrupcion de los menus
+9908 RAM en las paginas 0 y 1
+990b los dieciseis bytes que las busquedas de RAM (0xCF08 y 0xD5B1) han machacado
+990e el principio de la franja del suelo de Zorax
+9911 no son del todo los de antes: el de 0x4008 era 0xAE y queda 0xB0
+9916 el punto de mira y la marca de la cabina
+9919 los dos primeros sprites del VDP
+991c dos sprites de 16x16
+9922 prepara la lista de direcciones de los volcados
+9925 los titulos
+L 0x992c vuelve_al_menu Tambien al acabar la partida y al pulsar REINICIO
+9930 los tres planetas, enteros
+9939 el menu: vuelve al pulsar 0
+993f el marco de la pantalla de juego
+L 0x9942 elige_planeta Una partida nueva, o el siguiente planeta
+995c el reloj, sin congelar
+995f la pantalla de los tres planetas: carga el que se elige
+9962 las estrellas
+9965 las fichas de todo lo que hay en el planeta
+9968 los cascotes
+996b la llanura, un punto a la derecha
+996e el primer cuadro
+L 0x9971 bucle Una vuelta del juego
+9971 lee las teclas o la palanca
+9974 explotando no se manda
+997d ninguna tecla
+9983 el suelo corre
+9989 parado, espera para no ir mas deprisa
+998f hacia la izquierda
+9993 hacia la derecha
+L 0x9999 espera_parado Parado no se mueve el fondo: gasta el mismo tiempo
+L 0x99a2 pinta_la_vuelta
+99a2 el marcador
+99a5 el fondo lejano
+99a8 la llanura
+99ab las estrellas
+99ae todo lo que se mueve
+99bb treinta y dos puntos de ancho
+99c0 la franja del suelo
+99c3 balas contra el tanque
+99c6 enemigos contra el tanque
+99c9 disparos contra los enemigos
+99cc mueve todas las fichas
+99cf los cascotes
+99d2 los enemigos disparan
+99d5 donde cae cada ficha en la pantalla
+99d8 que dibujo lleva cada una
+99de el tanque dispara
+99e1 el tanque explotando
+99e4 una interrupcion por vuelta, como poco
+99e5 y otra espera, siempre igual
+99ee los colores del fondo
+99f1 los dibujos
+99f4 la pausa
+99fd no se ha pulsado
+9a00 REINICIO: guarda el marco y al menu
+L 0x9a06 cuenta_la_explosion Mientras el tanque explota; al acabar, si no quedan vidas, GAME OVER
+9a0f ya casi ha acabado
+9a15 quedan vidas
+9a17 no vuelve al bucle
+L 0x9a1b primer_cuadro Pinta el escenario entero sin que se vea y despues lo ensena
+9a1c esconde el centro: el nombre 0, vacio, de la fila 5 a la 19
+L 0x9a26 repinta_todo Tambien al salir de una cabina
+9a29 los colores de la llanura
+9a2c los colores de la franja del suelo
+9a2f los colores del cielo
+9a3f los nombres, y sale
+L 0x9a42 pausa
+9a49 mientras dura, la otra interrupcion
+9a53 para el reloj
+9a57 espera a que acaben los efectos
+L 0x9a5a pausa_suelta A que suelte la tecla
+L 0x9a63 pausa_pulsa A que la vuelva a pulsar
+L 0x9a6c pausa_suelta_2 Y a que la suelte
+9a75 el reloj, como estaba
+L 0x9a81 fondo_a_la_izquierda El tanque va a la izquierda: el fondo se corre un punto a la derecha
+9a81 un punto a la derecha
+9a88 256 columnas de ocho puntos
+9a92 en el limite de una columna, tambien los colores
+9a97 en el siguiente punto, dibuja la columna que va a entrar
+L 0x9a9d columna_izquierda
+9a9d la rutina de la columna escribira en 0x73xx: fuera del bufer
+9aa4 calcula los colores de la columna 4
+9aa9 la deja como estaba
+9aae guarda los colores
+9ab1 y corre los demas
+L 0x9ab4 fondo_a_la_derecha El tanque va a la derecha: el fondo se corre un punto a la izquierda
+9ab4 un punto a la izquierda
+9ac5 solo al empezar una columna
+9ac8 la columna que entra por la derecha
+9acf sus colores
+9ad2 corre los demas
+L 0x9ad5 corre_la_llanura Las 40 lineas de la llanura son un byte cada una, repetido: basta con girarlo
+9adb cuarenta lineas
+L 0x9ae3 llanura_a_la_izquierda
+L 0x9ae9 llanura_a_la_derecha
+L 0x9aef gira_la_llanura
+# ================================================================ 0x9D03: las fichas
+B 0x9d03 ===== TODO LO QUE HAY EN EL PLANETA =====
+B 0x9d03 Cada cosa es una ficha de 16 bytes: X (0-8191, el planeta da la vuelta), Y, velocidad, tipo, X en la pantalla, dibujo y contadores.
+B 0x9d03 0xA8EA la llama; 0xA8FA tres disparos; 0xA92A tres balas enemigas; 0xA95A el tanque; 0xA96A cinco enemigos; 0xA9BA cinco cascotes;
+B 0x9d03 0x8000 treinta y dos cosas fijas, una cada 256 puntos: cabinas, la plataforma y piedras.
+L 0x9d03 pon_las_fichas
+9d07 ninguna tecla
+9d0b las dieciocho fichas que se mueven
+9d15 las treinta y dos fijas
+9d1f las claves de las cabinas
+9d22 diez cabinas
+L 0x9d24 pon_las_claves Las tres ranuras de cada cabina: rojo, verde y blanco, siempre en ese orden
+9d2f el numero de cada ficha
+L 0x9d35 numera_las_moviles
+L 0x9d40 numera_las_fijas
+9d59 en el suelo
+9d5d en el suelo
+9d65 tipo 1
+9d6a los tres disparos del tanque
+9d73 el dibujo del disparo
+L 0x9d76 tipo_disparos
+9d76 tipo 2
+L 0x9d86 tipo_balas
+9d86 tipo 3
+9d8e los cinco enemigos
+L 0x9d97 nacen_los_enemigos
+9d98 el primero de cada sitio, al azar
+9da4 las cosas fijas
+L 0x9dac reparte_las_fijas Una cada 256 puntos: el byte alto de la X es el numero
+9dbb la distancia entre cabinas y cuantas hay, segun el planeta
+9dcc en el suelo
+L 0x9dcc pon_las_cabinas
+9dd4 una cabina
+9ddc su numero
+9de7 la ultima no es una cabina
+9ded es la plataforma
+9df5 dieciseis huecos
+9df7 uno si y otro no
+L 0x9dfa pon_las_piedras En los sitios pares que han quedado libres, una piedra a una altura al azar
+9dfd hay una cabina
+9e01 al azar
+9e06 cuatro alturas: 80, 96, 112 y 128
+9e18 una piedra
+L 0x9e20 pon_las_piedras_sigue
+L 0x9e25 mueve_todo
+9e25 primero el tanque
+9e2c despues las trece moviles
+9e42 un disparo cada dos vueltas
+L 0x9e35 mueve_una
+L 0x9e48 mueve_si_no_es_el_tanque
+9e4b el tanque es la ficha 7
+L 0x9e4e mueve_segun_el_tipo
+9e56 la rutina de cada tipo
+L 0x9e5e salta_a_hl
+# ---------------------------------------------------------------- el tanque
+L 0x9e5f tanque Tipo 0. La tecla pulsada es un bit a 0
+9e65 derecha
+9e6a izquierda
+9e6f abajo
+9e74 arriba
+9e77 el salto
+9e7c las cabinas, las piedras y la plataforma
+9e81 la inercia
+9e84 su dibujo
+9e8a la mitad
+9e8f la cuarta parte: lo que avanza de verdad
+9e94 la pantalla empieza 236 puntos antes
+9e9b el planeta da la vuelta a los 8.192
+L 0x9ea2 tanque_a_la_derecha El suelo corre a la izquierda: velocidad negativa
+9ea5 las dos a la vez: nada
+9eb1 el tope: 32
+9eb4 acelera de cuatro en cuatro
+L 0x9eba tanque_a_la_izquierda
+9ebd las dos a la vez: nada
+9ec9 el tope: 32
+L 0x9ece tanque_a_la_izquierda_acelera
+L 0x9ed4 tanque_a_la_izquierda_tope
+L 0x9edd tanque_salta Solo desde el suelo o al ir a posarse
+9ee4 0x2C: acaba de caer
+L 0x9ee7 tanque_salta_ya
+L 0x9eec tanque_abajo Abajo es entrar: en la plataforma o en una cabina
+9ef7 ya se puede despegar: planeta acabado
+9efa todavia no: la plataforma lo echa de un salto
+L 0x9f0c tanque_abajo_cabina
+9f11 entra en la cabina
+L 0x9f16 tanque_vertical La altura va por pasos: cuatro pasos de cada escalon de 0xA822
+9f1d el rebote ha acabado
+9f22 cae a tope
+L 0x9f2a tanque_vertical_paso
+9f39 ha llegado al suelo
+9f45 rebota
+L 0x9f4a tanque_techo Por encima de la linea 64 no se sube
+9f51 empieza a caer
+L 0x9f56 tanque_en_el_suelo Si debajo no hay nada, cae
+9f5f a media caida
+L 0x9f65 tanque_frena Sin tecla de lado, pierde un punto de velocidad por vuelta
+L 0x9f7a tanque_frena_2
+L 0x9f7e tanque_dibujo
+9f83 encogido, al posarse
+9f88 encogido, al empezar a caer
+9f97 ocho pasos
+L 0x9f9d tanque_dibujo_2
+9fa9 los de mirar a la izquierda, detras
+L 0x9fad tanque_dibujo_3
+L 0x9fbd tanque_encogido
+L 0x9fca tanque_encogido_2
+L 0x9fd1 llama Tipo 1: la del escape; solo mientras se pulsa hacia un lado
+9fd5 las dos teclas de lado
+L 0x9fe5 llama_apagada
+L 0x9fea llama_mirando_a_la_derecha
+9ff8 una vuelta larga y otra corta
+9ffd a la izquierda del tanque
+a003 encogido, mas abajo
+L 0xa010 llama_mirando_a_la_izquierda
+a023 a su derecha
+L 0xa033 llama_dibujo
+L 0xa040 llama_dibujo_2
+L 0xa049 llama_dibujo_3
+L 0xa053 llama_mas_abajo
+L 0xa060 llama_mas_abajo_2
+# ---------------------------------------------------------------- disparos y balas
+L 0xa063 disparo Tipo 2: el del tanque. Dura doce vueltas y cae cada vez mas deprisa
+a06b doce vueltas
+a06d se acabo
+a070 cae la cuarta parte de lo que lleva volando
+a07d va por la pantalla, no por el planeta
+L 0xa087 disparo_fuera
+L 0xa08c bala Tipo 3: la de un enemigo. Sube y cae como el salto del tanque, y rebota en el suelo
+a09a se acabo
+a0b1 en el suelo
+L 0xa0c1 bala_fuera
+L 0xa0c6 bala_rebota
+# ---------------------------------------------------------------- objetos y enemigos
+L 0xa0cf objeto_que_ondula Tipos 8 y 10: el reloj y la ayuda
+a0dd una onda de dieciseis pasos
+L 0xa0f2 objeto_que_sube Tipos 7 y 9: la energia y los cilindros
+a0fa se queda en la linea 72
+L 0xa104 objeto_quieto
+L 0xa10e asoma_y_se_esconde Tipos 11 (Zorax) y 22 (Grisum)
+a11f sube hasta el suelo
+L 0xa12b asoma_y_se_esconde_2
+a12e escondido: nace otro
+L 0xa139 cae_a_su_altura Tipo 12 (Zorax): cruza y, a la altura del tanque, se deja caer
+a140 ocho vueltas de amago
+a14e aun no esta a su altura
+L 0xa153 avanza_segun_su_velocidad
+L 0xa159 se_para_y_apunta
+a15f la velocidad del tanque, al reves y a la cuarta parte: lo sigue
+L 0xa16b cae_acelerando Tambien los tipos 18 al hundirse
+a16e cada cuatro vueltas, un punto mas
+a183 en el suelo: nace otro
+L 0xa18b salta_al_acercarse Tipo 13 (Zorax): corre por el suelo
+a1a9 a la izquierda del tanque, a esa distancia justa
+a1af con el tanque por encima de la linea 112 no salta
+L 0xa1b7 salta_al_acercarse_2
+L 0xa1c6 salta_al_acercarse_3 El salto: los mismos escalones que el del tanque
+L 0xa1e3 salta_al_acercarse_4
+L 0xa1e8 persigue Tipos 14 (Zorax) y 20 (Grisum): va hacia el tanque
+a1eb la cuarta parte
+a211 no sale por arriba
+L 0xa215 persigue_2
+L 0xa21d persigue_en_y
+a229 ocho como mucho
+L 0xa231 persigue_en_y_2
+L 0xa23c persigue_en_x
+a248 ocho como mucho
+L 0xa250 persigue_en_x_2
+L 0xa25b bota Tipo 17 (Alfard): va dando botes
+a276 44 pasos por bote
+L 0xa285 va_y_viene Tipos 16 (Alfard) y 21 (Grisum): acelera hacia un lado un rato al azar y luego hacia el otro
+a288 cambia de lado
+a291 0xA29E o 0xA2A9
+L 0xa29e acelera_a_la_izquierda
+L 0xa2a9 acelera_a_la_derecha
+L 0xa2b4 cambia_de_lado
+a2b7 entre 16 y 31 vueltas
+L 0xa2d3 cambia_de_lado_2
+L 0xa2da sube_ondulando Tipo 18 (Alfard): sube haciendo eses y se deja caer
+a2de ya ha llegado arriba: cae
+a302 arriba del todo
+L 0xa312 va_y_viene_botando Tipos 15 (Alfard) y 19 (Grisum): va y viene y rebota entre dos alturas
+a31e el techo
+a323 el suelo
+L 0xa326 va_y_viene_botando_2
+L 0xa32f explosion Tipo 23
+a332 seis cuadros
+a33a el que ha vuelto a nacer ya no es una explosion
+a344 el dibujo de cada cuadro
+L 0xa355 explosion_en_otro_sitio Cerca del tanque, al azar
+a35c hasta 16 puntos arriba o abajo
+a367 y a los lados
+L 0xa37e explosion_en_otro_sitio_2
+a38d al decimo estallido, un enemigo nuevo
+L 0xa391 explota_el_tanque Los cinco enemigos pasan a ser estallidos a su alrededor
+a394 ya esta explotando
+a39d cinco sitios
+L 0xa3a1 explota_el_tanque_2
+a3a1 diez estallidos cada uno
+a3b5 empiezan descompasados
+a3bd 65 vueltas
+L 0xa3c3 dispara_el_tanque
+a3cb con el disparo continuo no hace falta soltar la tecla
+a3d1 si no, tiene que venir de estar suelta
+L 0xa3d4 dispara_el_tanque_2
+L 0xa3e7 busca_disparo_libre
+L 0xa3f3 disparo_nuevo
+a3f8 dos vueltas entre disparo y disparo
+a40c hacia la izquierda, ocho puntos por vuelta
+L 0xa417 disparo_nuevo_derecha
+L 0xa41f disparo_nuevo_2
+L 0xa42a disparan_los_enemigos En el planeta 1 hay una bala a la vez; en el 2, dos; en el 3, tres
+L 0xa435 busca_bala_libre
+L 0xa441 bala_nueva
+a445 una de las cuatro ultimas fichas de enemigo: la primera no dispara nunca
+a457 esta estallando
+a45a hasta el tipo 10 son objetos: no disparan
+a461 sale de su centro
+a47f al azar: hacia un lado, de 1 a 4 puntos por vuelta
+a491 empieza en lo alto
+a499 solo suena si se ve
+a4a5 desde lo alto, cae
+a4a8 desde abajo, sube antes
+L 0xa4af resta_a_la_x
+L 0xa4b1 suma_a_la_x La X de la ficha, mas A con signo, dando la vuelta al planeta
+L 0xa4c2 suma_a_la_x_negativa
+L 0xa4c9 guarda_la_x
+L 0xa4d4 sitio_en_la_pantalla De las balas, el tanque, los enemigos y la cosa fija mas cercana
+a4db nueve fichas
+L 0xa4dd sitio_en_la_pantalla_2
+L 0xa4ec la_cosa_fija_de_delante La que cae a la altura del tanque: solo se mueve, se mira y se pinta una
+a4f3 148 puntos a su derecha
+L 0xa50a sitio_de_una
+a523 lo que hay desde el borde izquierdo
+a528 da la vuelta
+L 0xa52b sitio_de_una_2
+a52f mas de 512 puntos: lejos
+a534 la pantalla empieza a 128
+a53c no se ve
+a542 tampoco
+L 0xa549 demasiado_lejos Nace otra cosa en su lugar
+L 0xa54f dibujo_de_cada_una
+L 0xa558 dibujo_de_cada_una_2
+L 0xa564 dibujo_de_una
+a56e el tanque se elige el suyo
+a575 las explosiones, tambien
+a578 los tipos empiezan en el 3
+a57d ocho bytes por tipo: cuatro dibujos
+a58a cual de los cuatro: segun la X de la pantalla, el dibujo ya corrido dos puntos
+a594 la tabla lleva las direcciones con 0x6C0D de mas
+# ---------------------------------------------------------------- pintar
+L 0xa5a3 pinta_todo Del fondo hacia delante: cascotes, disparos, tanque, balas, enemigos y la cosa fija
+L 0xa5ac pinta_cascotes
+L 0xa5be pinta_disparos
+L 0xa5d7 pinta_balas
+L 0xa5e9 pinta_enemigos
+L 0xa5f5 pinta_una El tamano sale del numero de ficha
+a5ff fuera de la pantalla
+a603 los cascotes: 16x4
+a608 la llama y los disparos: 8x8
+a60d las balas: 16x8
+a612 el tanque y los enemigos: 24x16
+a615 lo fijo: 32x24
+a61b linea par
+a62d doce parejas de lineas
+B 0xa630 Mascara y dibujo se sacan con la pila: una pareja por byte. La segunda linea de cada dos va al reves, para no tener que volver al principio.
+L 0xa630 pinta_32x24
+a648 baja a la linea siguiente
+a669 y otra
+L 0xa66a pinta_32x24_2
+a66c la pila de antes: la escribe 0xA628
+L 0xa671 pinta_24x16
+a676 el tanque: si es invulnerable, parpadea
+L 0xa68a pinta_24x16_2
+a68d los enemigos se ven siempre
+a695 explotando, el tanque no se pinta
+L 0xa696 pinta_24x16_3
+a6af ocho parejas de lineas
+L 0xa6b1 pinta_24x16_4
+L 0xa6df pinta_24x16_5
+a6e1 la pila de antes: la escribe 0xA6A9
+L 0xa6e6 pinta_8x8
+a6ed la llama tambien parpadea
+L 0xa6fb pinta_8x8_2
+a714 cuatro parejas de lineas
+L 0xa716 pinta_8x8_3
+L 0xa72c pinta_8x8_4
+a72e la pila de antes: la escribe 0xA70E
+L 0xa733 pinta_16x8
+a74c cuatro parejas de lineas
+L 0xa74e pinta_16x8_2
+L 0xa770 pinta_16x8_3
+a772 la pila de antes: la escribe 0xA746
+L 0xa777 pinta_16x4
+a77b por encima del bufer
+a795 dos parejas de lineas
+L 0xa797 pinta_16x4_2
+L 0xa7b9 pinta_16x4_3
+a7bb la pila de antes: la escribe 0xA78F
+# ---------------------------------------------------------------- cascotes
+L 0xaa3a prepara_los_cascotes
+L 0xaa43 prepara_los_cascotes_2
+aa43 numero 0xFF: cascote
+L 0xaa4c suelta_cascotes Los cinco, desde donde esta la ficha IX
+aa50 no se ve: nada
+L 0xaa61 suelta_cascotes_2
+L 0xaa6d un_cascote
+aa70 desde su centro
+aa84 su velocidad, de 0xAB4F
+L 0xaa9c mueve_los_cascotes
+L 0xaaa2 dibujo_de_los_cascotes
+L 0xaaab dibujo_de_los_cascotes_2
+L 0xaab5 dibujo_de_un_cascote
+aabd segun la X, ya corrido
+L 0xaad0 mueve_los_cascotes_2
+L 0xaad9 mueve_los_cascotes_3
+L 0xaae3 mueve_un_cascote
+aaf2 la caida, de 0xAB59: cada dos vueltas, un escalon
+ab0d para el escalon 23, a esperar el suelo
+ab12 41 vueltas y desaparece
+L 0xab1a mueve_un_cascote_2
+ab24 aun no ha llegado al suelo
+ab25 un botecito
+L 0xab32 cascote_fuera
+L 0xab37 cascote_escondido
+L 0xab3c sitio_de_los_cascotes
+L 0xab45 sitio_de_los_cascotes_2
+# ---------------------------------------------------------------- choques
+L 0xabe6 balas_contra_el_tanque
+abea invulnerable
+abef explotando
+L 0xabfd balas_contra_el_tanque_2
+L 0xac07 bala_contra_el_tanque
+ac0f 4 por debajo
+ac15 16 por encima
+ac1e a su altura en X, entre 100 y 123
+ac24 un punto de energia menos
+ac34 y saltan cascotes
+L 0xac37 enemigos_contra_el_tanque
+L 0xac44 enemigos_contra_el_tanque_2
+L 0xac4e enemigo_contra_el_tanque
+ac56 una explosion no hace dano
+ac5c 12 por debajo
+ac62 12 por encima
+ac6b entre 92 y 123
+ac74 tipos 7 a 10
+ac78 es un objeto: se recoge
+ac7b invulnerable: los atraviesa
+ac85 un punto de energia menos
+ac98 y en su sitio nace otro
+L 0xac9b disparos_contra_los_enemigos
+L 0xaca4 disparos_contra_los_enemigos_2
+L 0xacb0 un_disparo_contra_todos
+L 0xacb9 un_disparo_contra_todos_2
+L 0xacc3 disparo_contra_enemigo
+acd8 12 por debajo
+acdc 4 por encima
+ace5 12 a la derecha
+aced 4 a la izquierda
+acf4 los tipos 7 a 10 son objetos
+acf6 a esos no les hace nada
+acfa los puntos de cada tipo
+ad01 el disparo se gasta
+ad14 y en su sitio nace otro
+L 0xad23 el_tanque_y_lo_fijo Piedras, cabinas y la plataforma se pisan y frenan
+ad36 una cabina: solo se pisa el techo, y se entra
+L 0xad42 pisa_lo_fijo
+ad4a subiendo no se posa
+ad4d la altura del techo, con 16 puntos de margen
+ad5f entre 84 y 123
+ad6a rebotando
+ad6d ya cayendo de un borde
+ad6e de pie
+ad75 encima
+ad7d la plataforma
+ad82 esta en la plataforma
+L 0xad86 tropieza_con_lo_fijo De lado: rebota
+ad8e 20 por debajo
+ad93 12 por encima
+adaf sale hacia atras
+adb5 con un empujon
+L 0xadbb da_con_la_cabeza Subiendo por debajo: a caer
+adc3 solo subiendo
+add8 entre 84 y 123
+adde empieza a caer
+L 0xadeb delante_de_la_cabina
+adf6 tiene que estar en el suelo
+adfe 12 puntos a cada lado
+ae08 puede entrar
+# ---------------------------------------------------------------- nacer
+B 0xae0e ===== NACE UN ENEMIGO O UNA OBJETO =====
+B 0xae0e Hay cinco sitios y siempre estan llenos: cuando algo muere, se recoge o queda a mas de 512 puntos, en su lugar nace otra cosa. No hay que
+B 0xae0e matar a nadie para acabar el planeta. Los objetos solo salen en el segundo sitio.
+L 0xae0e nace_otro
+ae13 los cascotes no
+ae19 las balas no: se quitan
+ae22 al azar
+ae2b ocho rutinas: cuatro de objetos y cuatro de enemigos
+ae38 otro numero al azar en C
+L 0xae3a objeto_o_enemigo Bit 3 de C: 1, enemigo; 0, objeto
+ae3d los cilindros, siempre que toque
+L 0xae45 objeto_o_enemigo_2 Los demas, una de cada ocho veces
+L 0xae51 objeto_o_enemigo_3
+ae56 solo la ficha 9, el segundo sitio
+ae5e la ayuda
+ae61 con una ayuda en marcha no sale otra
+L 0xae67 enemigo
+L 0xae6a bala_quitada
+L 0xae6f cascote_quitado
+ae73 vuelve a quien llamo a su rutina
+L 0xae75 a_un_lado Fuera de la pantalla, por la izquierda o por la derecha
+ae79 a la izquierda
+ae7f a la derecha
+L 0xae82 a_un_lado_2
+L 0xae8e en_cualquier_sitio Puede salir delante mismo del tanque
+ae98 al azar, 256 puntos
+L 0xaea4 nace_energia Tipo 7
+L 0xaea8 nace_del_suelo
+L 0xaeaf nace_reloj Tipo 8
+L 0xaeb6 nace_cilindro Tipo 9. Los colores salen por orden: rojo, verde, blanco
+aebe tres colores
+L 0xaec4 nace_cilindro_2
+aece los numeros de color del Spectrum
+L 0xaed9 nace_ayuda Tipo 10: una de cada cuatro es la invulnerabilidad; las demas, el disparo continuo
+L 0xaee3 nace_ondulando
+aeed dos puntos por vuelta, a un lado o a otro
+L 0xaefd nace_tipo_11
+L 0xaf01 nace_tipo_11_2
+af06 lo que espera asomado: 8 vueltas o mas
+L 0xaf10 nace_tipo_12
+af1c la altura depende del sitio: 64, 72, 80, 88 o 96
+L 0xaf3c nace_tipo_13
+af4f sale por un lado y corre hacia el tanque
+L 0xaf59 nace_tipo_14
+L 0xaf5d nace_en_el_aire
+af63 entre las lineas 72 y 135
+L 0xaf73 nace_tipo_17
+L 0xaf81 nace_tipo_16
+L 0xaf85 nace_en_el_suelo
+af93 empieza hacia la izquierda
+L 0xaf9f nace_tipo_18
+L 0xafb4 nace_tipo_15
+L 0xafbb nace_botando
+afbf 68 o 132
+L 0xafca nace_tipo_19
+L 0xafd4 nace_tipo_20
+L 0xafdb nace_tipo_21
+afe7 entre 80 y 111
+L 0xafed nace_tipo_22
+L 0xaff4 nace_corriendo
+b001 de 1 a 4 puntos por vuelta, a un lado o a otro
+# ---------------------------------------------------------------- recoger
+L 0xb00d recoge_objeto
+b00d A: 0 a 3
+b010 la rutina de cada una
+b01b 350 puntos
+b02b despues, nace otra cosa en su sitio
+L 0xb030 recoge_energia Ocho puntos mas de energia
+L 0xb032 recoge_energia_2
+b036 llena
+b03b pinta un punto mas
+L 0xb045 recoge_energia_3
+L 0xb049 recoge_reloj Si el reloj corre, lo para 750 vueltas
+b04d aun no corre: no sirve de nada
+L 0xb055 recoge_cilindro
+b05a las seis ranuras llenas
+b05d se pierde la primera y las demas se corren
+L 0xb06b recoge_cilindro_2
+L 0xb06f recoge_cilindro_3
+L 0xb07f recoge_ayuda
+b07f el principio de la pantallita
+b085 768 vueltas
+L 0xb098 recoge_invulnerable
+# ================================================================ 0xB0A5: el marcador
+L 0xb0a5 marcador Una vez por vuelta
+b0a5 la pantallita
+b0a8 una cifra de los puntos
+b0ab la energia
+b0ae los parpadeos
+b0b1 el reloj
+b0b4 la velocidad
+b0b7 el aviso de cilindro
+b0ba el radar
+b0bd las ranuras
+L 0xb0c0 interrupcion_del_marcador La de la pausa, las cabinas y los menus: una de cada cuatro mueve el marcador
+b0c3 no viene del VDP
+b0d3 guarda todos los registros
+b0e9 los colores de la cabina
+b0f3 los efectos
+L 0xb0fc interrupcion_del_marcador_2
+L 0xb100 marcador_a_cero Al empezar la partida
+b100 los puntos y su sumando
+b110 tres vidas
+b115 empieza como si acabara de explotar: pinta las vidas
+L 0xb10a marcador_del_planeta Al acabar un planeta tambien se entra por aqui: otra vez tres vidas
+b11e gasta una y pinta las que quedan
+L 0xb121 marcador_vacio
+b123 las ranuras, vacias
+b137 seis ranuras
+b140 sin ayuda
+b143 energia llena
+b14c la fila de la velocidad, apagada
+L 0xb151 marcador_vacio_2
+L 0xb163 pinta_velocidad Una flecha y hasta cuatro rayas
+b166 seis casillas
+L 0xb168 pinta_velocidad_2
+b172 la flecha de la izquierda
+b179 la de la derecha
+L 0xb17e pinta_velocidad_3
+b17e una raya por cada cuatro
+b184 blanco brillante
+b18c celeste brillante
+L 0xb1a6 pantallita Arriba a la izquierda. Sin ayuda en marcha: nieve o el aviso de que hay una ayuda cerca
+b1ae las ayudas, apagadas
+b1b5 el segundo sitio, el de los objetos
+b1be no es una ayuda
+b1c5 no se ve
+b1cb fila 1, columna 2
+b1cf el dibujo de la invulnerabilidad
+b1d6 el del disparo continuo
+L 0xb1dd pantallita_nieve Pinta lo que haya en 0x0000-0x1FFF, al azar: la copia de la BIOS y los sprites
+b1e1 una direccion por debajo de 0x2000
+b1e4 la pantallita: fila 1, columna 2
+L 0xb1ea pantallita_ayuda Se va borrando: una linea cada 32 vueltas
+b1f5 en pausa o en una cabina no gasta
+b1ff solo cada 32
+b202 tres casillas
+L 0xb204 pantallita_borra_linea
+b212 la columna siguiente
+b219 la linea siguiente
+L 0xb226 pinta_24x24 Copia 72 bytes de HL a la VRAM, tres filas de tres casillas
+L 0xb228 pinta_24x24_2
+L 0xb231 pinta_24x24_3
+b239 la fila siguiente
+B 0xb23e ===== EL RELOJ =====
+B 0xb23e Son tres cifras en un tambor: cada cifra ocupa 16 lineas y gira linea a linea. Cada vuelta baja una linea: 16 vueltas por unidad.
+B 0xb23e No corre hasta que se completa la primera cabina (0xCAE0).
+L 0xb23e reloj
+b241 a medio girar
+b24a no corre: solo se pinta
+b251 congelado
+L 0xb25c reloj_corre
+b264 a cero las tres: se acabo el tiempo
+b26b pasa de 0 a 9
+b26d gira la cifra de las decenas
+L 0xb277 reloj_corre_2
+b28b pasa de 0 a 9
+b28e gira la de las centenas
+L 0xb295 reloj_corre_3
+L 0xb298 reloj_corre_4
+L 0xb2ae reloj_corre_5
+L 0xb2b1 pinta_reloj
+b2b4 la cifra
+b2b9 el tambor de las cifras
+b2c0 la linea por donde va
+b2c6 fila 20, columna 14
+b2e1 fila 20, columna 15
+b2ff fila 20, columna 16
+b303 deja la bandera Z apagada
+L 0xb305 se_acabo_el_tiempo Ni una vida mas
+L 0xb315 pinta_cifra 14 lineas: siete en una fila y siete en la siguiente
+L 0xb31e pinta_cifra_2
+b325 la primera linea de la fila de abajo
+L 0xb32e pinta_cifra_3
+L 0xb336 pinta_los_puntos Las seis cifras de una vez
+L 0xb338 pinta_los_puntos_2
+L 0xb342 pinta_un_punto Una cifra por vuelta
+b346 seis cifras
+L 0xb34c pinta_un_punto_2
+b34f desde la columna 7
+b359 linea 1 de la fila 0
+L 0xb361 dibujo_de_la_cifra
+b36c la cifra
+L 0xb36d dibujo_del_numero_a 16 lineas por cifra
+L 0xb37e dibujo_del_numero_a_2
+L 0xb382 energia_llena
+b382 fila 3, columna 7
+b385 el trozo de barra
+b387 sin cambiar los colores
+b389 seis trozos: 48 puntos
+L 0xb38b energia_llena_2
+L 0xb39e quita_energia Un punto por vuelta, si hay algo que quitar
+b3a2 invulnerable
+b3b3 no queda: una vida menos
+L 0xb3b6 cambia_un_punto_de_energia
+b3b9 cuatro lineas, de la 26 a la 29
+L 0xb3bb cambia_un_punto_de_energia_2
+L 0xb3c8 sin_energia
+b3cb la barra, llena otra vez
+L 0xb3d0 pierde_una_vida
+b3d7 no quedan
+b3da 16 lineas por cifra
+b3e9 fila 1, columna 17
+L 0xb3f3 fin_de_la_partida
+b3f4 tres lineas de rotulo
+b3fa atributo del Spectrum 0x4F: blanco brillante sobre azul
+b405 0x49: azul brillante sobre azul, para las de arriba y abajo
+b422 espera una tecla
+b425 la cortina
+L 0xb425 records_y_menu Tambien al acabar el tercer planeta
+b42f la tabla de las mejores marcas
+b438 guarda el marco como ha quedado
+L 0xb43e parpadeos
+b444 ocho pasos
+b451 fila 3, columna 15
+b45b la plataforma no parpadea hasta que se puede despegar
+b45f su color en cada paso
+L 0xb486 aviso_de_cilindro Un cuadro abajo a la derecha: el color del cilindro que hay cerca
+b48a el segundo sitio
+b494 no es un cilindro
+b49b no se ve
+b4a3 cuatro vueltas si y cuatro no
+b4a9 brillante
+b4ab fila 21, columna 25
+L 0xb4b2 pinta_las_ranuras
+b4b5 fila 1, columna 20
+L 0xb4ba pinta_las_ranuras_2
+L 0xb4c2 radar Debajo de los numeros de las cabinas (fila 22) hay once flechas pintadas en negro; se enciende la de la cabina que se tiene delante
+b4cc once flechas
+b4d6 la cosa fija mas cercana
+b4db no se ve
+b4df es una piedra
+b4ea su numero
+b4f2 blanco brillante
+L 0xb4f7 suma_puntos HL, hasta 65.535
+b50e 10.000
+L 0xb511 suma_puntos_2
+b51b 1.000
+L 0xb520 suma_puntos_3
+L 0xb52f suma_puntos_4
+L 0xb53e suma_puntos_5
+L 0xb54a suma_puntos_6
+b551 cada cifra se ha contado una de mas
+L 0xb556 suma_puntos_7
+b55a la ultima cifra
+b55d la ultima cifra de lo que se suma
+b562 seis cifras
+L 0xb564 suma_puntos_8
+b56b me llevo una
+L 0xb574 suma_puntos_9
+# ================================================================ 0xB593: el escenario
+B 0xb593 ===== EL ESCENARIO =====
+B 0xb593 Doce filas de 26 casillas, en un bufer de 32 bytes por linea (0x7400): cinco filas de fondo lejano (0x8A00), cinco de llanura (0x9AF9) y dos de
+B 0xb593 suelo (0x9000). Se arma de nuevo en cada vuelta, se pintan los dibujos encima y se vuelca.
+L 0xb593 prepara_las_direcciones Tres listas de direcciones de linea para la pila
+b593 la llanura: linea 40, borde derecho
+b596 0x9600: 64 direcciones
+b599 64 lineas
+L 0xb59b lista_de_la_llanura
+b5a2 32 bytes por linea
+b5a9 el fondo lejano: linea 0, columna 2
+L 0xb5ae lista_del_fondo
+b5bd ocho direcciones que nadie lee (0x9800, que luego se llena con 0x97)
+L 0xb5c2 lista_sin_uso
+L 0xb5d0 lista_sin_uso_2
+L 0xb5d3 pinta_la_llanura
+b5d7 un byte por linea
+b5de 40 lineas
+L 0xb5e1 pinta_la_llanura_2
+b5e6 el borde derecho de la linea
+b5eb el mismo byte dos veces
+b5ed trece parejas: 26 columnas
+b5fc la pila de antes: la escribe 0xB5DA
+L 0xb601 pinta_el_fondo Copia 40 lineas de 26 bytes, una instruccion por byte
+b601 la lista de las lineas
+b609 el fondo lejano, ya corrido
+b60d 1.040 bytes
+L 0xb610 pinta_el_fondo_2
+b614 donde va la linea
+b649 cada linea ocupa 32
+b64e la pila de antes: la escribe 0xB605
+L 0xb653 corre_el_fondo_a_la_izquierda Un punto: gira las 40 lineas enteras, byte a byte, con el acarreo
+b656 40 lineas
+L 0xb658 corre_el_fondo_a_la_izquierda_2
+L 0xb6b3 corre_el_fondo_a_la_derecha
+L 0xb6b8 corre_el_fondo_a_la_derecha_2
+L 0xb713 corre_los_colores_a_la_derecha Cinco filas de colores, una casilla
+b719 160 bytes
+L 0xb71c corre_los_colores_a_la_derecha_2
+L 0xb760 corre_los_colores_a_la_izquierda
+b766 160 bytes
+L 0xb769 corre_los_colores_a_la_izquierda_2
+L 0xb7ad pinta_una_casilla Ocho bytes en vertical; devuelve en E, D, C y B los cuatro colores que puede llevar
+b7b4 32 bytes por linea
+b7ca los cuatro colores
+b7cc la pila de antes: la escribe 0xB7AE
+L 0xb7d1 pinta_una_columna La columna E del fondo lejano, cinco casillas de abajo a arriba del mapa
+b7d1 cinco filas
+b7d4 los colores, aparte
+b7d8 su sitio en el mapa
+b7db el bufer. 0x9A9F cambia este numero para pintar fuera
+L 0xb7dd pinta_una_columna_2
+b7e0 la casilla: 0 a 63
+b7e7 16 bytes por casilla
+b7e9 las casillas, ya con los colores del MSX
+b7f7 los bits 7 y 6 dicen cual de los cuatro colores
+b808 el cuarto
+L 0xb80c color_uno
+L 0xb810 color_dos
+L 0xb814 color_tres
+L 0xb815 color_puesto
+b81a la fila de abajo, 256 bytes mas alla
+L 0xb81f sitio_en_el_mapa
+b823 la columna del borde
+b827 el mapa del fondo: ocho bytes por columna
+b838 el mapa acaba en 0x8A00: vuelve al principio
+L 0xb83f sitio_en_el_mapa_2
+L 0xb844 guarda_los_colores De la columna E
+b844 los colores del fondo
+L 0xb84c pinta_el_suelo Dos filas: un dibujo de 32 puntos repetido, ya corrido de antemano a los ocho pasos
+b84f los tres bits bajos: cual de las ocho copias
+b859 las copias, 64 bytes cada una
+b86d los otros dos: por que byte empieza
+b86f la linea 80 del bufer, borde derecho
+b87d dieciseis lineas
+L 0xb878 pinta_el_suelo_2
+L 0xb87f pinta_el_suelo_3
+L 0xb881 pinta_el_suelo_4
+b883 los cuatro bytes de la linea
+b88c siete parejas de cuatro, y dos bytes
+L 0xb8a4 pinta_el_suelo_5
+b8aa la pila de antes: la escribe 0xB879
+L 0xb8af corre_el_suelo Copia los 64 bytes del suelo y los corre B puntos a la derecha
+b8b2 64 bytes
+b8bb la copia 0, sin correr
+b8bd dieciseis lineas
+L 0xb8bf corre_el_suelo_2
+L 0xb8c0 corre_el_suelo_3
+b8d3 el punto que sale por la derecha entra por la izquierda
+L 0xb8e1 prepara_el_suelo Las ocho copias, en 0x9000
+L 0xb8e6 prepara_el_suelo_2
+L 0xb8fc prepara_las_casillas Las 64 del fondo lejano: ocho bytes de dibujo y cuatro colores del Spectrum, que pasa a los del MSX
+b8ff 64 casillas
+L 0xb901 prepara_las_casillas_2
+L 0xb903 prepara_las_casillas_3
+b909 cuatro colores
+L 0xb90b prepara_las_casillas_4
+b914 deja cuatro libres: 16 bytes por casilla
+L 0xb91d prepara_el_mapa_del_fondo 256 columnas de cinco casillas, a ocho bytes por columna
+L 0xb922 prepara_el_mapa_del_fondo_2
+L 0xb924 prepara_el_mapa_del_fondo_3
+L 0xb932 pinta_las_columnas Las 32 de la pantalla
+L 0xb934 pinta_las_columnas_2
+L 0xb943 colores_del_suelo
+b943 ocho colores, uno por linea
+b946 fila 18, columna 2
+b94c los otros ocho
+b94f fila 19
+L 0xb952 colores_de_una_fila
+b952 26 casillas
+L 0xb954 colores_de_una_fila_2
+L 0xb967 pinta_el_marco El tercio de arriba de la pantalla: 2.048 bytes de dibujo y 256 colores
+b967 el fichero ARMARC, o el marco guardado por 0xB995
+b96f al principio de la VRAM
+b972 0x2000 para escribir
+b97c un color por casilla
+L 0xb981 pinta_el_marco_2
+b981 ocho lineas del mismo color
+L 0xb984 pinta_el_marco_3
+b992 los puntos, las vidas y la energia
+L 0xb995 guarda_el_marco El sitio del marco lo usa el fondo: antes de salir lo lee de la VRAM
+b995 el fondo ya no hace falta
+b9a0 los colores
+L 0xb9af guarda_el_marco_2
+L 0xb9b1 guarda_el_marco_3
+L 0xb9c1 colores_de_la_llanura
+b9c1 cinco colores, uno por fila
+b9c4 fila 13, columna 2
+b9c7 cinco filas
+L 0xb9c9 colores_de_la_llanura_2
+L 0xb9cb colores_de_la_llanura_3
+b9d3 el principio de la fila siguiente
+L 0xb9dc colores_del_cielo Un degradado: un color por linea
+b9df fila 5, columna 2
+b9e2 tres filas
+L 0xb9e4 colores_del_cielo_2
+b9e5 26 casillas
+L 0xb9ee colores_del_cielo_3
+b9ef ocho lineas
+L 0xb9f1 colores_del_cielo_4
+b9fe los ocho siguientes
+L 0xba08 pinta_las_estrellas Diez puntos quietos en el cielo del fondo, solo donde es gris
+ba0c en las columnas impares se corren
+ba19 el punto dentro del byte
+L 0xba1c pinta_las_estrellas_2
+ba20 diez, una cada cuatro lineas
+ba22 la primera, en la linea 64
+L 0xba24 pinta_las_estrellas_3
+ba31 el fondo de esa casilla
+ba33 no es gris: ahi hay montanas o edificios
+L 0xba3b pinta_las_estrellas_4
+ba3c cuatro lineas mas abajo
+L 0xba45 corre_las_estrellas A la mitad del paso del fondo
+ba4c parado
+L 0xba56 corre_las_estrellas_2
+L 0xba57 corre_las_estrellas_3
+L 0xba65 reparte_las_estrellas
+ba65 diez
+ba71 su X, al azar, a principio de casilla
+L 0xba6b reparte_las_estrellas_2
+L 0xba7b color_de_la_casilla La direccion, en 0x8F00, del color que hay en (H, L)
+L 0xbaa3 vuelca_los_dibujos El bufer, 96 lineas de 26 columnas, a la VRAM
+baa3 linea 0, columna 2
+baa6 fila 8, columna 2
+baa9 doce filas
+L 0xbaab vuelca_los_dibujos_2
+bab5 la linea siguiente
+L 0xbab8 vuelca_los_dibujos_3
+bab9 ocho lineas de una casilla, una instruccion por byte
+bad8 la columna siguiente
+badb las 26
+bae2 la fila siguiente
+L 0xbae9 vuelca_los_colores Los cinco de arriba: los del fondo lejano
+bae9 fila 8, columna 2
+baef cinco filas
+L 0xbaf1 vuelca_los_colores_2
+L 0xbafa vuelca_los_colores_3
+bafa ocho lineas del mismo color
+bb21 la fila siguiente: 32 menos 26
+# ================================================================ 0xBB27: el menu
+B 0xbb27 ===== EL MENU =====
+L 0xbb27 menu
+bb2a la musica
+bb2d fila 2, columna 10
+bb30 el rotulo TRACER
+bb39 la firma de Zeus Software
+bb43 la de Dinamic
+L 0xbb4d menu_pinta
+bb4d borra lo de en medio
+bb50 el rotulo ZEUS, a los dos lados
+bb64 las opciones
+bb67 la flecha
+L 0xbb74 menu_teclas
+bb74 tecla 1
+bb79 tecla 2
+bb81 tecla 3
+bb8c tecla 0: a jugar
+bb93 calla la musica
+L 0xbb9a menu_teclado
+L 0xbb9f menu_palanca
+L 0xbba1 menu_mandos
+bba5 ya estaba
+L 0xbbb1 menu_teclas_nuevas
+bbbe se juega con el teclado
+bbc2 un segundo y medio, a 50 Hz
+L 0xbbca borra_el_menu De la fila 8 a la 15
+bbce esconde las filas 8 a 15
+bbd1 256 casillas
+L 0xbbe8 pinta_las_opciones Cada opcion son dos textos seguidos: el numero y el rotulo
+L 0xbc34 pinta_los_nombres_de_las_teclas
+bc34 siete teclas
+bc36 columna 6
+L 0xbc3e pinta_los_nombres_de_las_teclas_2
+L 0xbc49 pinta_la_flecha Una > delante de la opcion elegida y un espacio delante de la otra
+bc4c las tres letras: espacio, flecha, espacio
+L 0xbc54 pinta_la_flecha_2
+L 0xbc70 redefine_las_teclas No deja repetir una tecla
+bc73 siete teclas
+bc76 sin definir
+L 0xbc89 redefine_las_teclas_2
+bc8d espera una tecla
+bc91 ya esta puesta: otra
+bc9b su nombre, dos letras
+bcaf debajo
+L 0xbcb5 tecla_repetida
+L 0xbcba tecla_repetida_2
+bcbf Z apagada: no esta
+L 0xbcc1 nombre_de_la_tecla Dos letras por tecla, en el orden del teclado
+# ================================================================ 0xBE18: los planetas
+B 0xbe18 ===== LA PANTALLA DE LOS PLANETAS =====
+L 0xbe18 pinta_la_pantalla Lo que no cambia: el rotulo, el marco y nada en medio
+be18 fila 20, columna 11
+be1c el tablero de abajo
+L 0xbe2c los_planetas
+be2c con el marcador en marcha
+be32 fila 22, columna 2
+be39 color de atributo 0, negro sobre negro: no se ven
+be3b un renglon de flechas (la letra = de este juego es una flecha hacia arriba)
+be49 esconde el centro mientras pinta
+be53 borra el centro
+be58 un segundo, a 50 Hz
+be5b los tres planetas y sus nombres
+be5e el punto de mira
+L 0xbe65 los_planetas_suelta Que suelte el disparo del menu
+L 0xbe71 pinta_los_planetas
+be71 Zorax
+be7c Alfard
+be87 Grisum, la parte de arriba
+be92 Grisum
+be9d los nombres, solo los que quedan
+L 0xbeca prepara_el_punto_de_mira
+becd trece fichas: el punto de mira y su estela
+L 0xbecf prepara_el_punto_de_mira_2
+becf Y 64, X 112
+bee4 cuatro sprites: blanco, azul claro, azul y azul oscuro
+L 0xbf05 mueve_el_punto_de_mira Una vuelta: hasta que elige o pulsa REINICIO
+bf0c derecha
+bf11 izquierda
+bf16 arriba y abajo
+bf20 disparo
+bf26 avanza la dieciseisava parte de la velocidad
+bf57 REINICIO
+bf60 guarda el marco
+bf63 quita los sprites
+bf6d apaga la luz de mayusculas
+L 0xbf77 luz_de_mayusculas Parpadea cuando el punto de mira esta encima de un planeta que se puede elegir
+bf7e ocho vueltas si y ocho no
+bf87 el centro del punto de mira
+bf99 el color de lo que hay debajo
+bf9c el color de la tinta
+bfa1 rojos y magenta: no hay planeta
+bfb6 la enciende
+L 0xbfb9 luz_de_mayusculas_2
+L 0xbfbf limites_del_punto_de_mira
+bfcb el borde de arriba
+L 0xbfd7 limite_de_abajo
+L 0xbfe6 limite_de_la_izquierda
+L 0xbff5 limite_de_la_derecha
+L 0xc004 frena_el_punto_de_mira
+c004 en vertical
+c007 en horizontal: con las dos teclas o con ninguna
+L 0xc012 frena_el_punto_de_mira_2
+L 0xc01f frena_el_punto_de_mira_3
+L 0xc024 frena_en_vertical
+L 0xc02f frena_en_vertical_2
+L 0xc03c frena_en_vertical_3
+L 0xc041 estela Cada sprite pasa por donde estaba el de delante, cuatro vueltas despues
+c043 desde el final
+c047 doce posiciones
+L 0xc049 estela_2
+L 0xc062 pinta_el_punto_de_mira
+c062 la tabla de sprites
+c06e cuatro sprites
+L 0xc070 pinta_el_punto_de_mira_2
+L 0xc072 pinta_el_punto_de_mira_3
+c07b la ficha de cuatro mas alla
+L 0xc088 mira_a_la_izquierda
+c08f a tope
+L 0xc09b mira_a_la_derecha
+c0a2 a tope
+L 0xc0ae mira_arriba
+c0b5 a tope
+L 0xc0c1 mira_abajo
+c0c8 a tope
+L 0xc0d4 elige_el_planeta Lo sabe por el color del punto que hay debajo
+c0d8 el centro del punto de mira
+c0ea lee el color en la VRAM
+c0ef celeste o verde: Zorax
+c0f9 azules: Alfard
+c105 grises, blanco o amarillos: Grisum
+L 0xc118 va_a_zorax
+c11c ya no existe
+c11d dos
+c122 los cuatro enemigos de Zorax
+c12d el suelo
+c133 las casillas del fondo
+c139 el mapa del fondo
+c13f 300 en el reloj
+c144 el nombre, que se tacha
+c14a la llanura y los colores
+L 0xc150 va_a_alfard
+c154 ya no existe
+c155 uno
+c15a los cuatro enemigos de Alfard
+c165 el suelo
+c16b las casillas del fondo
+c171 el mapa del fondo
+c177 200 en el reloj
+c17c el nombre
+c182 la llanura y los colores
+L 0xc188 va_a_grisum Solo cuando no quedan los otros dos
+c18c falta Alfard
+c191 falta Zorax
+c192 tres
+c197 los cuatro enemigos de Grisum
+c1a2 el suelo
+c1a8 las casillas del fondo
+c1ae el mapa del fondo
+c1b4 400 en el reloj
+c1b9 el nombre
+c1bf la llanura y los colores
+L 0xc1c2 aterriza
+c1c3 el nombre, encendido
+c1c6 la cortina
+c1cd 90 bytes: la llanura y los colores
+c1d5 el fondo, desde el principio
+c1df apaga la luz de mayusculas
+c1e4 el rotulo FASE
+c1e8 las 32 columnas
+c1f2 cuantas cabinas tiene, contando la plataforma
+c202 la plataforma no cuenta
+c204 los numeros de las cabinas, desde el 0
+c207 fila 22, columna 2
+c20e atributo 1: azul
+L 0xc210 pinta_los_numeros
+c21a una P: la plataforma
+c227 no vuelve al bucle del punto de mira
+L 0xc229 rotulo_de_fase
+c22d la cifra, con el bit 7: la ultima letra
+c234 fila 12, columna 13
+c23f un segundo, a 50 Hz
+L 0xc247 pone_el_reloj A centenas y nada mas
+c254 la cifra, en la mitad alta
+L 0xc260 cortina Borra el centro por columnas, desde el medio hacia los dos lados
+c267 columna 21
+L 0xc26c cortina_2
+L 0xc27e borra_el_centro Las quince filas de debajo del marco
+c281 quince filas
+c284 sin punto encendido
+c288 y sus colores
+L 0xc292 borra_una_columna Pone el nombre 0, una casilla vacia, en quince filas
+c294 quince
+L 0xc296 borra_una_columna_2
+L 0xc2a9 borra_una_columna_3
+L 0xc2ae elegido Enciende el nombre del planeta y para la estela
+c2bb ocho lineas por letra
+c2c1 blanco sobre azul
+L 0xc2c3 elegido_2
+c2d1 espera al sonido
+c2d8 dieciseis vueltas para que la estela lo alcance
+L 0xc2da elegido_3
+c2f3 quita los sprites
+c2fe un segundo, a 50 Hz
+# ================================================================ 0xC87F: las cabinas
+B 0xc87f ===== DENTRO DE UNA CABINA =====
+B 0xc87f Seis ranuras con los cilindros recogidos y tres que rellenar, por orden: rojo, verde y blanco. Derecha e izquierda mueven la marca y disparo mete la
+B 0xc87f cilindro. Se sale con disparo desde la septima casilla, la del tanque.
+L 0xc87f cabina
+c881 el marcador sigue en marcha, y con el, el reloj
+c896 espera al sonido
+c899 quita los sprites
+c8a8 el marcador, con la interrupcion
+c8ae que no quede ninguna tecla pulsada
+c8b4 junta los cilindros que quedan
+c8bd nada que parpadee
+c8c2 el escenario, como estaba
+L 0xc8cf apaga_el_centro Sin colores, y los dibujos borrados
+c8d0 esconde las filas 8 a 19
+L 0xc8ee pinta_la_cabina
+c8f2 apaga el aviso de cilindro
+c8f5 el bufer, vacio
+c8ff el fondo de rayas
+c902 las seis luces de colores
+c905 la fila de ordenadores
+c908 a la pantalla
+c90b 34 puntos, como un cable
+c90e la maquina y las columnas
+c911 los cilindros recogidos
+c914 el numero de la cabina
+c917 los huecos
+c91a la marca
+c91d las tres ranuras
+L 0xc927 colores_de_la_cabina
+c927 fila 8, columna 2
+c92a doce filas
+L 0xc92c colores_de_la_cabina_2
+L 0xc92e colores_de_la_cabina_3
+c92e blanco
+c933 la fila siguiente
+L 0xc93d colores_de_la_cabina_4
+L 0xc942 puntos_al_azar 34 puntos, siempre los mismos: guarda el azar y pone 1000
+L 0xc94e puntos_al_azar_2
+c953 su X
+L 0xc966 suelo_de_la_cabina La llanura de siempre con otros colores (0x9C69)
+c96f los colores de la planta
+c988 y repone los del planeta
+L 0xc991 dibujos_de_la_cabina
+c991 fila 8, columna 11
+c994 la maquina
+c99b fila 16, columna 4: una columna cada tres
+L 0xc9a1 dibujos_de_la_cabina_2
+L 0xc9b7 figuras_de_la_cabina Seis cilindros y, detras, el tanque: es la septima casilla, la de salir
+c9c3 en el suelo
+c9cb el dibujo 0x293E: el de un tipo 9, un cilindro
+c9d4 seis
+L 0xc9d6 figuras_de_la_cabina_2
+c9da 24 puntos mas alla
+c9ed y el tanque
+L 0xc9f9 pinta_los_cilindros Dos casillas de ancho por dos filas
+c9f9 fila 17, columna 5
+L 0xca08 pinta_los_cilindros_2
+ca0c gastada: negro
+L 0xca12 pinta_los_cilindros_3
+ca1b la fila de abajo
+ca27 tres casillas por ranura
+L 0xca33 numero_de_la_cabina
+ca36 fila 8, columna 15
+L 0xca4a huecos_de_la_cabina La fila de la marca: siete sitios
+ca4a fila 19, columna 5
+L 0xca54 huecos_de_la_cabina_2
+ca54 dos letras: la flecha
+L 0xca67 marca_de_la_cabina
+ca6a los apaga todos
+L 0xca72 marca_de_la_cabina_2
+L 0xca90 marca_de_la_cabina_3
+L 0xca96 enciende_la_marca Blanco brillante y magenta brillante; tambien enciende la ranura que toca
+L 0xcaa0 ranuras_de_la_cabina
+caa3 fila 14, columna 12
+cab0 seis casillas
+cab4 las claves de las diez cabinas
+L 0xcabf ranuras_de_la_cabina_2
+L 0xcac9 ranuras_de_la_cabina_3
+L 0xcacc ranuras_de_la_cabina_4
+cacc la primera que falta es la que se enciende
+B 0xcadb Las tres puestas: la cabina queda completa y el reloj empieza a correr, si no corria. Despues mira el radar: si todas las casillas de cabina estan
+B 0xcadb apagadas y la primera que encuentra encendida es la de la plataforma, ya se puede despegar.
+cadb completa
+cae0 el reloj, en marcha
+cae3 fila 22, columna 2
+caf1 apaga su numero en el radar
+L 0xcaf9 mira_el_radar
+cafe azul oscuro: queda una cabina
+cb01 azul claro: la plataforma
+L 0xcb0d la_plataforma_esta_lista
+L 0xcb15 cilindros_puestos Un sprite en cada ranura ya rellena
+L 0xcb20 cilindros_puestos_2
+L 0xcb2a cilindros_puestos_3
+cb36 la tabla de sprites
+cb39 tres ranuras
+L 0xcb3b cilindros_puestos_4
+cb3c ya puesta
+cb46 16 puntos mas a la derecha
+cb4d el sprite siguiente
+L 0xcb55 pinta_un_sprite
+L 0xcb68 quita_los_sprites Los pone en la linea 224
+L 0xcb80 ventanas_de_la_cabina Borra en la pantalla los huecos de las tres ranuras
+cb80 X 96, Y 88
+cb87 seis casillas
+L 0xcb89 ventanas_de_la_cabina_2
+cb89 las cuatro lineas de abajo
+L 0xcb96 ventanas_de_la_cabina_3
+cba1 la fila siguiente, entera
+L 0xcbaf cabina_abierta
+L 0xcbb4 cabina_vuelta
+cbbd se acabo el tiempo dentro: GAME OVER
+cbc0 la pausa
+cbcf REINICIO: guarda el marco y al menu
+cbe8 derecha
+cbee izquierda
+cbf6 disparo
+cbfe la septima casilla: salir
+cc05 ya esta completa
+cc1a no es el color que toca
+cc1d puesta
+cc21 gastada
+cc2a 130 puntos
+cc33 efecto de cilindro puesto
+cc3d mira si esta completa
+L 0xcc43 cabina_suelta Que suelte el disparo
+L 0xcc4f marca_a_la_derecha
+cc53 siete casillas
+L 0xcc59 mueve_la_marca
+L 0xcc6b marca_a_la_izquierda
+L 0xcc77 junta_los_cilindros Corre los que quedan hacia la primera ranura
+L 0xcc79 junta_los_cilindros_2
+L 0xcc85 quita_una_gastada
+cc89 seis ranuras
+L 0xcc8b quita_una_gastada_2
+cc8e gastada
+L 0xcc97 cuenta_los_cilindros
+L 0xcc9f cuenta_los_cilindros_2
+L 0xccb3 quita_una_gastada_3
+ccb8 era la ultima
+ccc2 un hueco al final
+L 0xccc8 colores_de_la_completa Las tres luces de la maquina cambian al azar cuando esta completa
+cccd una vez de cada dos
+ccd1 fila 10, columna 12
+L 0xccdc colores_de_la_completa_2
+cce2 cuatro colores
+ccec brillante
+ccf2 y al lado el mismo, sin brillo
+# ================================================================ 0xCD30: las mejores marcas
+B 0xcd30 ===== LAS MEJORES MARCAS =====
+L 0xcd30 records
+cd30 mira si entra
+cd38 si entra, pide las iniciales
+cd3d espera una tecla
+L 0xcd43 records_sale Se acabo el plazo: al menu, sin esperar una tecla
+L 0xcd45 pinta_la_tabla
+cd45 fila 10, columna 9
+cd48 la tabla
+cd4c nueve puestos
+cd4e la cifra 1
+L 0xcd50 pinta_la_tabla_2
+cd60 seis cifras
+L 0xcd64 pinta_la_tabla_3
+cd77 tres iniciales
+L 0xcd7b pinta_la_tabla_4
+cd8d el rotulo, encima
+L 0xcd9b entra_en_la_tabla
+cda7 nueve puestos de nueve bytes
+L 0xcda9 entra_en_la_tabla_2
+cdb0 es mayor que esta
+cdb4 el puesto siguiente
+cdbc no entra
+L 0xcdc1 entra_en_la_tabla_3
+cdc6 la ultima: no hay nada que bajar
+cdca nueve bytes por puesto
+L 0xcdcc entra_en_la_tabla_4
+B 0xcdd0 Baja las marcas de detras. El noveno puesto acaba en 0x66F8, y ahi empieza ya la partitura de la musica: con cada marca nueva, su primer byte
+B 0xcdd0 pasa a ser la inicial de otro, y la musica del menu empieza por donde no es.
+cdd0 el final del octavo puesto
+cdd3 el final del noveno, y el primer byte de la musica
+L 0xcdd8 entra_en_la_tabla_5
+cddd las seis cifras
+cde3 las iniciales, en blanco
+L 0xcdef puntos_a_numero Las cinco primeras cifras en HL: la sexta no cuenta
+cdf6 10.000
+L 0xcdf9 puntos_a_numero_2
+ce04 1.000
+L 0xce07 puntos_a_numero_3
+L 0xce15 puntos_a_numero_4
+L 0xce23 puntos_a_numero_5
+L 0xce2e puntos_a_numero_6
+L 0xce35 pide_las_iniciales
+ce39 no ha entrado
+ce3b la fila de su puesto
+ce3f columna 18
+ce41 una A
+ce4c tres letras
+ce4e 1.500 vueltas para elegir
+L 0xce51 pide_las_iniciales_2
+ce5d ninguna a los lados, o las dos
+ce5f derecha: la letra siguiente
+ce64 izquierda: la anterior
+ce69 disparo: la fija
+ce7f una interrupcion
+L 0xce83 pide_las_iniciales_3
+ce89 si se toca algo, vuelve a contar
+L 0xce91 pide_las_iniciales_4
+ce9d ya estan las tres
+L 0xcea5 fija_la_inicial
+ceaa hay que soltar entre letra y letra
+ceb8 la casilla siguiente
+cebe una letra menos
+L 0xcecf letra_siguiente
+ced3 detras de la Z hay otra mas, la 0x5B, y vuelve a la A
+L 0xceda letra_siguiente_2
+L 0xcee0 letra_anterior
+cee4 antes de la A
+L 0xceeb letra_anterior_2
+L 0xceee letra_suena
+# ================================================================ 0xCEFF: el planeta acabado
+B 0xceff ===== DESPEGA =====
+B 0xceff La energia y el tiempo que quedan se cambian por puntos, el planeta estalla y se vuelve a la pantalla de los planetas. Con el tercero, CONTINUARA.
+L 0xceff planeta_acabado
+cf0c apaga el aviso de cilindro
+cf25 dibuja el planeta y lo da por destruido
+cf2c la energia y el tiempo, a puntos
+cf2f para el estallido, encender puntos
+cf32 cambia una instruccion: or e
+cf3e y la repone: xor e
+cf42 el marcador, nuevo: los puntos siguen
+cf4a era Grisum
+cf51 otro planeta
+L 0xcf54 los_tres_destruidos
+cf54 el color cambia por linea
+cf56 fila 12, columna 9
+L 0xcf83 dibuja_el_planeta
+cf89 la rutina de cada uno
+L 0xcf9b dibuja_alfard
+L 0xcfab dibuja_zorax
+L 0xcfbb dibuja_grisum Se pinta en dos trozos
+L 0xcfd5 energia_a_puntos
+L 0xcfd6 energia_a_puntos_2
+cfd6 un punto menos de barra
+cfde diez puntos
+cff1 hasta que gasta una vida: la barra estaba en 0
+L 0xcff8 tiempo_a_puntos
+d000 a cero las tres cifras
+d009 diez puntos por unidad
+L 0xd01b tiempo_menos_uno
+d01e tres cifras
+L 0xd020 tiempo_menos_uno_2
+d021 las cifras van en la mitad alta
+d024 no ha pasado de 0
+d027 a 9, y resta de la siguiente
+L 0xd02d estalla
+d02d fila 5, columna 2
+d036 quince filas de blanco sobre negro
+L 0xd038 estalla_2
+L 0xd03a estalla_3
+d04a prepara 512 puntos
+d04d 200 vueltas
+B 0xd04f Cada punto recorre una recta desde el centro hasta un sitio al azar, dejando rastro. Al llegar a un borde se para.
+L 0xd04f estalla_vuelta
+d054 512 puntos
+L 0xd057 estalla_un_punto
+d05b aun no ha salido
+L 0xd065 estalla_un_punto_2
+d069 en el borde de arriba o en el de abajo
+d074 linea 40
+d079 linea 159
+L 0xd081 estalla_un_punto_3
+d081 once bytes por punto
+L 0xd091 prepara_el_estallido
+L 0xd098 prepara_el_estallido_2
+d099 adonde va: al azar
+d09e el centro: X 120, Y 100
+d0a8 espera hasta 63 vueltas
+L 0xd0bb guarda_el_punto
+L 0xd0e0 avanza_un_punto
+L 0xd108 prepara_la_recta De (H, L) a (B, C): los dos ejes, el largo y el corto
+d108 avanza en los dos
+L 0xd114 prepara_la_recta_2
+L 0xd11e prepara_la_recta_3
+d121 no hay recta
+L 0xd132 prepara_la_recta_4
+d137 empieza por la mitad
+L 0xd13a paso_de_la_recta
+L 0xd143 paso_en_diagonal
+L 0xd14c paso_recto
+L 0xd151 pinta_el_paso
+# ================================================================ 0xD168: la biblioteca
+B 0xd168 ===== LA BIBLIOTECA: PANTALLA, TECLAS Y SONIDO =====
+L 0xd168 pon_la_interrupcion En DE, la rutina. Modo 2: la tabla, 257 veces 0x97, en 0x9800
+d168 donde lleva la tabla
+d16b un jp
+d177 257 bytes
+L 0xd183 linea_siguiente
+d185 sigue en la misma casilla
+d188 la fila de abajo
+L 0xd18e interrupcion Durante el juego: solo los efectos, una vez de cada dos
+d191 no viene del VDP
+L 0xd1b1 interrupcion_sale
+L 0xd1b6 borra_la_pantalla
+d1b6 la apaga
+d1bc los dibujos
+d1c6 los colores
+L 0xd1cd pon_los_nombres Cada casilla, su propio dibujo: 0 a 255, tres veces
+d1d0 tres tercios
+L 0xd1db pon_los_nombres_2
+L 0xd1e7 rellena_vram BC bytes de A desde HL
+d1f2 L hace de A
+L 0xd1f3 rellena_vram_2
+L 0xd1fe copia_a_la_vram BC bytes de HL a DE
+L 0xd20b copia_a_la_vram_2
+L 0xd217 copia_de_la_vram BC bytes de HL, en la VRAM, a DE
+L 0xd224 copia_de_la_vram_2
+L 0xd230 pantalla_apagada Registro 1: 0xA2, sin imagen; registro 7: borde negro
+L 0xd245 pantalla_encendida Registro 1: 0xE2, sprites de 16x16
+L 0xd253 espera_a_que_suelte Hasta que no haya ninguna tecla
+d253 de la fila 9 a la 0
+L 0xd255 espera_a_que_suelte_2
+L 0xd262 espera_una_tecla Hasta 1.500 interrupciones, treinta segundos a 50 Hz
+L 0xd265 espera_una_tecla_2
+L 0xd268 espera_una_tecla_3
+L 0xd27a escribe_en DE, el texto; H, la fila; L, la columna; C, el color
+L 0xd27d escribe La ultima letra lleva el bit 7
+L 0xd28c escribe_una_letra C: 0 a 4, un degradado de 0xD2FF; 0x80 y mas, un color; 0xFF, sin tocar los colores
+d290 ocho bytes por letra
+d293 la letra 0 estaria en 0x57C0
+d2b2 un color
+d2bb ocho colores por degradado
+L 0xd2a2 escribe_una_letra_2
+L 0xd2d0 escribe_una_letra_3
+L 0xd2db escribe_una_letra_4
+L 0xd2e0 escribe_una_letra_5
+L 0xd2eb pinta_un_color A, atributo del Spectrum: colorea una casilla y pasa a la siguiente
+d2f1 ocho lineas
+L 0xd327 casilla_a_vram H, la fila; L, la columna: su sitio en la tabla de dibujos
+L 0xd330 a_los_colores De los dibujos a los colores: 0x2000 mas alla
+L 0xd335 sitio_en_el_bufer H, X; L, Y: en HL, el byte; en A, el punto
+d336 32 bytes por linea; la linea 64 es la primera, 0x7400
+L 0xd354 sitio_en_la_vram H, X; L, Y: en HL, el byte; en A, el punto
+L 0xd370 cambia_un_punto Lo enciende o lo apaga; en el estallido, solo lo enciende (0xD38C)
+L 0xd3a3 pinta_un_dibujo DE: alto en lineas, ancho en casillas, dibujo y atributos. Con el acarreo, tambien los colores
+d3a7 el sitio, para los colores
+d3a9 el alto
+d3ae en casillas
+d3b7 el ancho
+L 0xd3c0 pinta_un_dibujo_2
+L 0xd3c3 pinta_un_dibujo_3
+d3d6 la linea de abajo
+d3df sin colores
+L 0xd3e5 pinta_un_dibujo_4
+L 0xd3e8 pinta_un_dibujo_5
+d3f0 ocho lineas del mismo color
+L 0xd3f6 pinta_un_dibujo_6
+L 0xd40a color_del_spectrum A, un atributo; devuelve el color del MSX
+d40e la tinta
+d413 el brillo
+L 0xd41e color_del_spectrum_2
+L 0xd421 color_del_spectrum_3
+d42b el papel
+L 0xd440 color_del_spectrum_4
+L 0xd443 color_del_spectrum_5
+L 0xd45a espera_b_interrupciones
+L 0xd45e azar Una cuenta de 16 bits sobre 0xD485; el resultado, en HL
+L 0xd487 rellena BC bytes de A desde HL
+L 0xd48f tecla_pulsada A: la fila por ocho mas el bit. Z: pulsada
+d49a cambia el bit de la instruccion de 0xD4A7
+d4a0 la fila
+L 0xd4aa lee_una_tecla Espera a que suelten todas y a que pulsen una
+L 0xd4ad lee_una_tecla_2
+L 0xd4af lee_una_tecla_3
+L 0xd4bf lee_una_tecla_4
+L 0xd4c2 lee_una_tecla_5
+L 0xd4cd lee_los_mandos Cinco bits en 0xD53B: 0, pulsado
+d4d3 con la palanca
+d4ea arriba
+d4f8 abajo
+d506 izquierda
+d514 derecha
+L 0xd518 lee_la_palanca Solo la del puerto 1 y su primer boton
+d518 el puerto 1
+d529 el boton 1
+L 0xd532 lee_la_palanca_2
+L 0xd537 tecla_a_acarreo Acarreo: suelta
+# ---------------------------------------------------------------- la RAM
+L 0xd546 ram_en_las_paginas_0_y_1 La misma busqueda que hizo el traslado (traslado.asm, 0xCE20), ahora para quedarse
+L 0xd558 busca_ram De la ranura 3 a la 0, y en las ampliadas, cada una de las cuatro
+L 0xd55a busca_ram_2
+L 0xd57b busca_ram_3
+L 0xd586 busca_ram_en_la_ampliada
+L 0xd587 busca_ram_en_la_ampliada_2
+L 0xd5b1 hay_ram Copia dieciseis bytes de si misma y mira si se han quedado
+L 0xd5c5 hay_ram_2
+L 0xd5d0 pon_la_ranura
+L 0xd5dd pon_la_ranura_ampliada
+L 0xd5f0 calcula_la_ranura
+L 0xd5fa calcula_la_ranura_2
+L 0xd60b calcula_la_ranura_3
+L 0xd615 escribe_la_ampliada
+L 0xd62d escribe_la_ampliada_2
+# ---------------------------------------------------------------- efectos
+B 0xd649 ===== LOS EFECTOS =====
+B 0xd649 Un efecto son parejas de bytes, una por interrupcion que cuenta (una de cada dos): volumen, si lleva tono y ruido, y periodo. Acaba en 0xFF.
+B 0xd649 Suenan tres a la vez. El que llega ocupa el canal libre; si no lo hay, el de otro de numero mayor o igual.
+L 0xd649 espera_a_los_efectos Los mueve el mismo hasta que acaban los tres
+L 0xd66d suena E: el numero de efecto
+d671 canal A libre
+d67a canal B libre
+d682 canal C libre
+L 0xd68f suena_en_c
+L 0xd69a suena_2
+L 0xd6a4 suena_en_b
+L 0xd6af suena_3
+d6b6 todos valen mas: no suena
+L 0xd6b7 suena_en_a
+L 0xd6bf suena_pon
+d6c3 la tabla de efectos
+L 0xd6d1 mueve_los_efectos
+d6d5 el mezclador, con todo apagado
+L 0xd6e5 mueve_los_efectos_a
+L 0xd6ea mueve_los_efectos_a_2
+L 0xd6ff mueve_los_efectos_b
+L 0xd704 mueve_los_efectos_b_2
+L 0xd719 mueve_los_efectos_c
+L 0xd71e mueve_los_efectos_c_2
+L 0xd727 paso_del_efecto E, el volumen; Z apagada, lleva tono; sin acarreo, lleva ruido
+d72a acabado
+d72d la mitad alta del primer byte, el volumen
+d738 los dos bits bajos, la parte alta del periodo
+d742 el bit 3, tono; el 2, ruido
+L 0xd74c escribe_el_chip
+L 0xd750 escribe_el_chip_2
+d755 catorce registros
+# ================================================================ 0xD790: los titulos
+L 0xd790 titulos Quien lo ha hecho; hasta que acaba el sonido y se pulsa una tecla
+d795 fila 8, columna 9: COMANDO TRACER
+d79f fila 10, columna 3: ESCRITO POR
+d7a9 fila 11: GRAFICOS
+d7b5 fila 12: MUSICA
+d7c1 fila 14: ZEUS SOFTWARE
+d7ce fila 15: DINAMIC
+# ================================================================ 0xD85A: la musica
+B 0xd85a ===== LA MUSICA =====
+B 0xd85a Solo suena en el menu. La partitura (0x66F8) son filas de cuatro direcciones: lo que toca cada canal y la forma del volumen. Cada nota, tres
+B 0xd85a bytes: interrupciones que dura y periodo.
+L 0xd85a musica
+L 0xd861 musica_desde_el_principio
+L 0xd864 musica_fila Tambien cuando un canal acaba la suya
+d86b tres canales
+L 0xd86d musica_canal
+d881 0xFFFF: se acabo, vuelta a empezar
+L 0xd888 musica_canal_2
+d888 lo que toca
+d88e la ficha del canal siguiente
+d8a0 treinta bytes: diez pasos por canal
+d8a8 la interrupcion pasa a ser la de la musica
+d8ae 40 por paso
+d8b3 solo tono
+d8b8 el ruido, a la mitad
+d8bf los tres canales, callados
+d8ce 0xD924 lo cambia por un nop mientras lee la fila siguiente
+L 0xd8d0 calla_un_canal
+L 0xd8d5 donde_va_el_canal
+L 0xd8de interrupcion_de_la_musica
+d8e8 no viene del VDP
+L 0xd8f6 mueve_la_musica
+L 0xd8fc mueve_un_canal
+d902 callado: mira si tiene un efecto
+d90d la nota siguiente
+L 0xd90d nota_siguiente
+d912 el volumen, desde el principio
+d91a el periodo
+d91e fin del canal: pasa a la fila siguiente
+L 0xd930 nota_siguiente_2
+d936 solo con las notas del primer canal
+d946 la luz de mayusculas cambia con cada nota
+L 0xd949 volumen_de_la_nota
+d94c diez pasos
+L 0xd953 volumen_de_la_nota_2
+L 0xd956 canal_siguiente
+B 0xd95f Un canal callado puede llevar un efecto (campos 8 a 11), pero nadie los rellena: 0xD875 los borra y no hay otra escritura en el programa.
+L 0xd95f efecto_del_canal
+L 0xd970 efecto_del_canal_2
+L 0xd989 efecto_del_canal_3
+L 0xd992 efecto_del_canal_4
+L 0xd994 efecto_del_canal_5
+L 0xd9bb efecto_del_canal_6
+L 0xd9c0 periodo_al_chip
+L 0xd9cc volumen_al_chip
+d9d1 periodo 0: silencio
+d9d9 la forma del volumen
+L 0xd9e1 volumen_al_chip_2
+L 0xd9e4 registro_al_chip A, el registro; C, el valor
+# ================================================================ mas comentarios
+= 9914 los copia
+= 992c los tres planetas enteros
+= 9952 0xFF
+= 9977 vivo: que mande el jugador|sigue|0xFF: las cinco sueltas
+= 999c mil vueltas de nada|||otra
+= 99b4 donde va el suelo|||lo mismo que avanza el tanque|el sitio nuevo
+= 99e8 525 vueltas||| otra
+= 9a09 esta vivo|| una vuelta menos
+= 9a11 aun no
+= 9a16 le quedan: el juego sigue
+= 9a1f 480 casillas
+9a48 no se ha pulsado: sigue
+9a60 sigue pulsada
+9a69 sigue suelta
+9a72 sigue pulsada
+9a87 una columna de puntos menos
+9a8f el punto dentro de la columna
+9a95 esta en el primero
+9a96 no toca dibujar
+9aa2 la columna 4, solo para saber sus colores
+9aba una columna de puntos mas
+9ac2 el punto dentro de la columna
+9ac7 a media columna
+9acd la columna 30
+9ad8 parado: la llanura no se mueve
+9ae3 un punto a la izquierda, y lo que sale entra por el otro lado
+9ae5 la linea siguiente
+9ae9 un punto a la derecha
+9d11 288 bytes
+9d18 512 bytes
+9d24 rojo
+9d26 verde
+9d2a blanco
+9d35 su numero
+9d37 el siguiente
+9d38 del 1 al 12
+9d3d detras van las fijas
+9d40 su numero
+9d42 el siguiente
+9d43 del 13 al 44
+9d50 X 232: en la pantalla, siempre en la 108
+9d6e tres disparos
+9d84 tres balas
+9d92 cinco enemigos
+9db1 256 puntos mas alla
+9db2 hasta la vuelta entera
+9dc4 dos bytes por planeta
+9dc8 la distancia, en bytes
+9dca cuantas
+9de1 el numero siguiente
+9de8 una atras
+9dfe ocupado
+9e30 las fichas 0 a 12; la 7, el tanque, se salta
+9e4d ya se ha movido
+9e51 dos bytes por tipo
+9e5a la direccion de la rutina
+9e5e y salta
+9e97 desde el borde izquierdo
+9eaf multiplo de cuatro
+9eb3 ya va a tope
+9ebf ninguna de las dos
+9ecb si no iba ya mas deprisa
+9ed4 negativa: venia hacia la derecha
+9ee6 en el aire: no
+9eef no esta en la plataforma
+9f05 sale hacia atras: mirando a la derecha, a la izquierda
+9f19 en el suelo
+9f24 en el tope de la caida no pasa de ahi
+9f2a cuatro vueltas por escalon
+9f2f el escalon
+9f35 cuanto sube o baja
+9f3c no ha llegado al suelo
+9f4a el techo
+9f4c no lo toca
+9f59 el suelo es la linea 128
+9f68 hay una tecla de lado, y solo una
+9f71 quieto
+9f81 dos vueltas por paso
+9f90 quieto: no mueve las orugas
+9f98 vuelve al primero
+9fa0 dos vueltas por dibujo
+9fab ocho bytes mas alla
+9fb3 el dibujo
+9fc0 mirando a la derecha
+9fc4 encogido a la derecha
+9fc7 encogido a la izquierda
+9fd8 los dos bits de lado
+9fdd derecha
+9fe1 izquierda
+9fed mira al reves: aun esta girando
+a001 cuatro puntos por debajo de su Y
+a013 mira al reves
+a027 cuatro puntos por debajo de su Y
+a043 la corta
+a047 la larga: dos bytes mas alla
+a056 0x2C o 0x2D: encogido
+a05d 0x38: encogido
+a060 dos puntos mas
+a066 no esta en vuelo
+a08f no hay bala
+a09c se quita
+a09f cuatro vueltas por escalon
+a0a4 el escalon
+a0b9 a tope de caida, no pasa de ahi
+a0d8 dos vueltas por paso
+a0e1 cuanto sube o baja
+a0eb una vuelta de 32
+a0f5 dos puntos por vuelta
+a0ff se pasaba: la deja donde estaba
+a117 ya toca bajar
+a122 fuera del todo
+a125 dos puntos por vuelta
+a133 dos puntos por vuelta
+a13c ha acabado el amago
+a148 en columnas
+a161 a la cuarta parte
+a171 cuatro vueltas por escalon
+a176 el escalon
+a17c lo que cae
+a194 en pleno salto
+a19b en columnas
+a1a4 corre hacia la izquierda
+a1ab ni una columna mas ni una menos
+a1b8 seis columnas: corre hacia la derecha
+a1c6 dos vueltas por escalon
+a1cb el escalon
+a1cf lo que sube o baja
+a1da 29 vueltas dura el salto
+a1f5 a la cuarta parte
+a20c la linea 64
+a215 ni por debajo del suelo
+a223 el tanque esta mas abajo
+a22c hacia arriba
+a237 hacia abajo
+a242 el tanque esta mas a la derecha
+a24b hacia la izquierda
+a256 hacia la derecha
+a264 cuatro vueltas por escalon
+a269 el escalon
+a26f lo que sube o baja
+a27a el bote acaba
+a297 a la cuarta parte
+a2a1 16 como mucho
+a2ac 16 como mucho
+a2b9 dieciseis como poco
+a2c4 la que no estaba
+a2e4 cuatro vueltas por paso
+a2ea la onda, ahora de lado
+a2f6 una vuelta de 64
+a2fe un punto por vuelta
+a320 lo toca
+a329 hacia el otro lado
+a340 dos bytes por cuadro
+a348 el dibujo
+a35d entre 0 y 31
+a362 menos 16
+a368 entre 0 y 31
+a36d menos 12
+a375 no por encima de la linea 64
+a39f el retraso del primero
+a3ca 0xFF: continuo
+a3d3 no la ha soltado
+a3db no esta pulsado
+a3e5 tres disparos como mucho
+a3ea este esta libre
+a3f6 aun no
+a408 hacia la derecha
+a42d tantas como el numero de planeta
+a438 esta libre
+a449 su ficha
+a462 cuatro puntos a la derecha
+a472 cuatro puntos mas abajo
+a480 ocho velocidades
+a485 la que toca
+a4b7 el signo
+a4bb a la izquierda
+a4c2 cuanto
+a4c6 resta
+a4c9 8.192 puntos de planeta
+a4f6 la X de lo que hay delante
+a4fb 256 puntos por ficha
+a4fd dieciseis bytes por ficha
+a50d no hay nada
+a512 las explosiones van por la pantalla
+a520 desde el borde izquierdo
+a52b desde el borde izquierdo
+a540 a la izquierda de la pantalla
+a567 no esta
+a57f ocho bytes por tipo
+a590 el dibujo
+a5f8 no esta
+a602 numero 0xFF
+a62c la pila apunta al dibujo
+a631 lo que hay en el bufer|quita lo que tapa la mascara|pone el dibujo|| la columna siguiente
+a648 32 bytes por linea
+a650 la segunda linea, de derecha a izquierda
+a666 dos lineas hechas
+a67c 0xFF: invulnerable
+a687 dos vueltas si y dos no
+a6ad la pila apunta al dibujo
+a6b2 lo que hay|quita lo que tapa|pone el dibujo||la columna siguiente
+a6c3 la linea siguiente
+a6cc de derecha a izquierda
+a6d8 la linea siguiente
+a6f8 dos vueltas si y dos no... pero no guarda la cuenta
+a712 la pila apunta al dibujo
+a717 lo que hay|quita lo que tapa|pone el dibujo
+a71c la linea siguiente
+a725 la linea siguiente
+a74a la pila apunta al dibujo
+a74f lo que hay|quita lo que tapa|pone el dibujo||la columna siguiente
+a75a la linea siguiente
+a762 de derecha a izquierda
+a769 la linea siguiente
+a793 la pila apunta al dibujo
+a798 lo que hay|quita lo que tapa|pone el dibujo||la columna siguiente
+a7a3 la linea siguiente
+a7ab de derecha a izquierda
+a7b2 la linea siguiente
+aa3a cinco cascotes
+aa4f fuera de la pantalla
+aa5c cinco cascotes
+aa7d y siete puntos a la derecha
+aa89 en horizontal
+aa8e en vertical
+aab8 no esta
+aabf dos bytes por dibujo
+aac6 el dibujo
+aad7 cinco cascotes
+aae6 no esta
+aaf4 el escalon
+aafb lo que cae
+ab00 y su velocidad
+ab0f llega al ultimo escalon
+ab1d el techo
+ab22 el suelo
+abfb tres balas
+ac0a no hay bala
+ac14 pasa por encima
+ac1a pasa por debajo
+ac20 aun no ha llegado
+ac23 ya ha pasado
+ac3b cinco enemigos
+ac51 no esta
+ac61 pasa por encima
+ac67 pasa por debajo
+ac6d a la izquierda
+ac70 a la derecha
+ac83 ya esta explotando
+ac9b tres disparos
+acb7 cinco enemigos
+acc6 no esta
+accb ya esta estallando
+acd1 el disparo no esta en vuelo
+acdb pasa por encima
+ace1 pasa por debajo
+acea pasa por la derecha
+acf0 aun no ha llegado
+acfd sus puntos
+ad34 una cabina
+ad45 fuera de la pantalla
+ad55 esta mas abajo
+ad5b esta mas arriba
+ad61 a la izquierda
+ad64 a la derecha
+ad7f una piedra
+ad89 fuera de la pantalla
+ad90 esta mas abajo
+ad99 esta mas arriba
+ad9d a la izquierda
+ada2 a la derecha
+adb4 iba a la derecha: ahora, a la izquierda
+adbe fuera de la pantalla
+adc5 no sube
+adce esta mas abajo
+add4 esta mas arriba
+adda a la izquierda
+addd a la derecha
+ade5 lo pone justo debajo
+adf1 fuera de la pantalla
+adf8 en el aire
+ae01 a su izquierda
+ae07 a su derecha
+ae11 un cascote o algo fijo
+ae1b una bala
+ae25 un numero al azar
+ae2a el otro
+ae2a otra vez en A
+ae2d dos bytes por rutina, ocho rutinas
+ae35 la rutina de nacer
+ae39 y salta
+ae3b que objeto seria
+ae49 una de cada ocho
+ae54 objeto
+ae5b que objeto es
+ae60 los otros tres, siempre
+ae65 ninguna en marcha
+ae78 el bit bajo del azar
+ae95 dos puntos a la izquierda de la pantalla
+aebd el color siguiente
+aec7 el color
+aede cuatro posibles
+aee8 dieciseis pasos de diferencia en la onda
+aef1 el bit alto del azar: hacia la derecha
+af04 ocho como poco
+af21 ocho lineas por sitio
+af27 desde la linea 64
+af30 el bit bajo del azar: hacia la izquierda
+af4e venia hacia un lado: lo cambia
+af61 64 alturas
+af8e hasta 31 vueltas
+afa4 hasta 31 vueltas
+afc2 o 0 o 64
+afe5 entre 0 y 31
+afff ocho velocidades
+b007 la que toca
+b00f dos bytes por objeto
+b016 la rutina
+b02f y salta
+b030 ocho puntos
+b041 uno mas
+b04e 750 vueltas
+b058 la sexta
+b063 cinco bytes
+b068 una ranura hacia la izquierda
+b06b la siguiente libre
+b076 su ranura
+b08e una de cada cuatro
+b0cb una de cada cuatro
+b0e8 0xFF: completa
+b103 trece bytes
+b11a el fondo, quieto
+b126 a cero
+b133 1: ranura sin cilindro
+b13d ninguna ayuda
+b14f seis casillas
+b151 azul, casi negro
+b159 salta una
+b15d el aviso de cilindro, apagado
+b163 fila 21, columna 18
+b168 azul sobre negro: apagada
+b175 cero o positiva: hacia la izquierda
+b17c sin signo
+b182 casi parado: nada
+b189 las cuatro rayas
+b192 una|| otra
+b199 ya estan
+b1aa hay ayuda en marcha
+b1bc una ayuda
+b1d2 invulnerable: el primer dibujo
+b1f3 si es la interrupcion del marcador, no gasta
+b1f7 una vuelta menos
+b1fc cada 32
+b20b ocho puntos apagados
+b210 la casilla de al lado
+b216 vuelve a la primera
+b226 tres filas
+b22f 24 bytes
+b231 a la pantalla
+b238 la fila de abajo
+b249 parado
+b252 no esta congelado
+b256 una vuelta menos
+b25f unidades|decenas||centenas
+b26a una linea menos
+b270 dieciseis lineas para la otra cifra
+b275 el 9, por su ultima linea
+b27d no le toca girar
+b281 una linea menos
+b288 una linea menos
+b293 el 9, por su ultima linea
+b29b no le toca girar
+b29f una linea menos
+b2a6 una linea menos
+b2ac el 9
+b2bc el dibujo de la cifra
+b2c5 mas las lineas que lleva giradas
+b2cf la cifra
+b2d8 su dibujo
+b2db lo que lleva girado
+b2ea la cifra
+b2f3 su dibujo
+b2f6 lo que lleva girado
+b304 siempre vuelve por aqui
+b305 -1 vidas
+b315 siete lineas
+b31e el dibujo
+b321 la linea de abajo
+b32c y otras siete
+b336 seis cifras
+b345 la siguiente
+b34b vuelve a la primera
+b351 en puntos
+b365 la cifra que toca
+b36d por 16
+b37b el dibujo
+b394 nada que quitar
+b398 48
+b3a6 no hay dano
+b3a8 uno menos por quitar
+b3af un punto de barra menos
+b3b6 la X del punto
+b3c0 la linea siguiente
+b3c2 cuatro lineas
+b3d3 una menos
+b3dc por 16
+b3e8 el dibujo de la cifra
+b3f7  GAME  OVER, con espacios alrededor
+b3ff fila 11
+b40a fila 13
+b441 ocho vueltas
+b447 dos vueltas por color
+b44f el color
+b462 el color
+b46e ocho vueltas
+b48d apagado
+b49a no se ve
+b49f una vuelta mas
+b4b8 seis
+b4ba el color del cilindro
+b4c2 fila 23, columna 2
+b4cf apagadas todas
+b4e5 no hay nada
+b4ec por ocho: una casilla cada una
+b4f7 la cuenta empieza en cero
+b511 una mas
+b514 le quita 10.000
+b517 cabia
+b51a le devuelve la ultima
+b520 una mas
+b524 le quita 1.000
+b529 le devuelve la ultima
+b52f una mas
+b533 le quita 100
+b538 le devuelve la ultima
+b53e una mas
+b542 le quita 10
+b547 le devuelve la ultima
+b54a lo que queda, de uno en uno
+b554 cinco cifras
+b556 le quita la de mas
+b560 no llevo ninguna
+b564 la cifra, mas la que llevo
+b56a mas la que se suma
+b56d no llega a 10
+b570 le quita 10
+b575 la cifra anterior
+b59b la direccion, parte baja y alta
+b5a5 la linea siguiente
+b5ae la direccion, parte baja y alta
+b5b9 la linea siguiente
+b5ac 64 lineas
+b5c0 ocho
+b5cb la linea siguiente
+b5e2 la direccion de la linea
+b5e8 la pila, al borde derecho: se rellena hacia la izquierda
+b60a la primera columna de cada linea del bufer no se ve
+b610 salta las cuatro de la izquierda: solo se ven 26 de 32
+b615 una columna; van 26 seguidas
+b64b hasta acabar los 1.040
+b653 el final de la primera linea
+b658 el punto que sale de un byte entra en el de su izquierda; van 26
+b6ac salta los seis bytes que no se ven
+b6b3 el principio del bufer
+b6b8 salta los que no se ven
+b6be el punto que sale de un byte entra en el de su derecha; van 27
+b713 la ultima casilla y la de su derecha
+b71c una casilla; van 24 seguidas
+b75c hasta las 160
+b760 la primera casilla y la de su izquierda
+b769 una casilla; van 24 seguidas
+b7a9 hasta las 160
+b7b2 la pila apunta a la casilla
+b7b8 una linea|baja|otra|baja
+b7dd la casilla y su color
+b7e2 por cuatro
+b7ea mas 0x9200
+b7f9 al principio del byte
+b7fd el primero
+b802 el tercero
+b805 el segundo
+b816 lo apunta
+b822 en columnas: ocho puntos, ocho bytes
+b82b mas la columna de la pantalla
+b836 mas alla de la ultima
+b83c 256 columnas atras
+b846 los colores que ha dejado 0xB7D1
+b850 por 64
+b85d la copia que toca
+b867 en bytes
+b872 la linea, mas ese byte
+b87f dos veces ocho
+b885 el principio de la linea siguiente
+b89c 32 bytes por linea
+b8c0 el primer byte|lo guarda|el punto de la derecha pasa al acarreo||el segundo||
+b8cb el tercero
+b8cd el cuarto
+b8d5 la linea siguiente
+b8da otro punto mas
+b8e1 sin correr
+b8ed la copia siguiente
+b8f5 ocho
+b903 el dibujo, tal cual
+b90b un color del Spectrum
+b918 la casilla siguiente
+b91d 0x8200-0x89FF
+b922 cinco casillas
+b92a y tres bytes sin usar
+b932 de la 0 a la 31
+b93d la 32
+b957 ocho lineas
+b95f la casilla siguiente
+b96a DE, 0|| BC, 0x0800
+b98d 256 casillas
+b998 HL, 0|| BC, 0x0800
+b9aa el sitio de los colores en el fichero
+b9b3 basta con uno: el de la ultima linea
+b9c9 26 casillas
+b9d1 el color de la fila siguiente
+b9d6 una fila mas abajo
+b9dc 24 colores
+b9f1 una linea del degradado
+b9f9 la casilla de al lado
+ba02 la fila de abajo
+ba08 las diez estrellas
+ba16 el punto de cada una
+ba1a el de la izquierda
+ba24 su X
+ba38 ya hay un dibujo... se suma
+ba4a parado no se mueven
+ba51 a la derecha
+ba54 a la izquierda
+ba57 su X, que da la vuelta a los 256
+ba73 y la guarda
+ba7b la fila|| en columnas de la linea|
+ba81 32 colores por fila
+ba87 dos casillas de margen
+babc la linea siguiente
+babd una linea
+bad9 la casilla siguiente
+bae1 256 bytes: ocho lineas del bufer
+bae3 vuelve a la primera columna
+baec el primer color que se ve
+bb1a la casilla siguiente
+bb33 con colores
+bb37 el degradado 2
+bb3c fila 18, columna 6
+bb46 fila 19, columna 6
+bb53 ZEUS a la izquierda, en la fila 10
+bb5a y a la derecha
+bb7c JOYSTICK
+bb84 DEFINIR
+bb90 ninguna
+bba4 los que ya hay
+bbd5 los dibujos del tercio de en medio
+bbda y los colores
+bbe8 el degradado 0, para el numero
+bbea el 1, delante de TECLADO
+bbf5 y el 1, para el rotulo
+bc10 DEFINIR
+bc23 EMPEZAR
+bc38 fila 8, columna 6
+bc3b IZQUIERDA
+bc45 la fila de abajo
+bc50 palanca: espacio y flecha
+bc54 delante de TECLADO
+bc63 delante de JOYSTICK
+bc7f fila 8, columna 24
+bc97 la guarda
+bc9f la primera letra
+bca6 la segunda
+bcae la fila de abajo
+bcba igual que esta: repetida
+bcbb la siguiente
+bcc2 dos letras por tecla
+bcc7 la tabla de nombres
+be1a columna 11
+be1f con colores
+be34 columna 2
+be3e la fila de abajo
+be4c quince filas
+be56 50 interrupciones
+be6b sigue pulsada
+be74 fila 6, columna 3
+be7f fila 7, columna 22
+be8a fila 10, columna 15
+be95 fila 12, columna 12
+be9f ZORAX
+bea9 si queda
+bead ALFARD
+beb7 si queda
+bebb GRISUM
+bec5 si queda
+bed2 Y y X; deja el dibujo y el color
+bee0 cuatro fichas, de cuatro en cuatro: 0, 4, 8 y 12
+bf28 en dieciseisavos
+bf37 en dieciseisavos
+bf5a no: sigue
+bf80 toca apagarla
+bf8a su Y
+bf90 su X
+bf9e nada
+bfa3 rojo
+bfa8 rojo oscuro
+bfad rojo claro
+bfb2 magenta
+bfcd no ha llegado
+bfda la linea 144
+bfe9 el borde izquierdo
+bff8 el borde derecho
+c00a los dos bits de lado
+c00f las dos sueltas
+c015 parado
+c01a hacia la izquierda: un poco menos
+c01f hacia la derecha: un poco menos
+c027 los dos bits de arriba y abajo
+c02c las dos sueltas
+c032 parado
+c037 hacia arriba: un poco menos
+c03c hacia abajo: un poco menos
+c055 la de antes
+c070 Y, X, dibujo y color
+c080 cuatro sprites
+c08b en la cuarta parte
+c095 acelera de cuatro en cuatro
+c09e en la cuarta parte
+c0a8 acelera de cuatro en cuatro
+c0b1 en la cuarta parte
+c0bb acelera de cuatro en cuatro
+c0c4 en la cuarta parte
+c0ce acelera de cuatro en cuatro
+c0db su Y
+c0e1 su X
+c0ed el color de la tinta
+c0f1 celeste
+c0f6 verde oscuro
+c0fb azul oscuro
+c100 azul claro
+c105 gris
+c10a blanco
+c10f amarillo oscuro
+c114 amarillo claro
+c125 ocho bytes: cuatro direcciones
+c146 fila 11, columna 4, cinco letras
+c15d ocho bytes: cuatro direcciones
+c17e fila 11, columna 21, seis letras
+c19a ocho bytes: cuatro direcciones
+c1bb fila 18, columna 12, seis letras
+c1f7 dos bytes por planeta, el segundo
+c21c atributo 5: celeste
+c22f el final del texto
+c236 ==== FASE n ====... el rotulo de 0xC314
+c24d las cinco, a cero
+c265 dieciseis pasos
+c271 una columna mas a la derecha... y luego otra a la izquierda, cada vez mas lejos
+c28b quince filas
+c2a1 la fila de abajo
+c2f6 52 bytes con un 224: fuera de la pantalla
+c8d3 384 casillas
+c8da los dibujos, doce filas
+c8e7 y sus colores
+c8f8 3.072 bytes
+c92c 26 casillas
+c936 la fila siguiente: 32 menos 26
+c93d doce filas
+c946 siempre el mismo dibujo
+c94c de la linea 66 a la 99
+c954 la X, al azar
+c956 la linea siguiente
+c966 guarda la llanura del planeta
+c971 72 bytes de la llanura de la cabina
+c97f los pinta con esos colores
+c988 y repone
+c9a3 otra columna
+c9a9 tres casillas mas alla
+c9ac siete columnas
+c9b2 la ultima, una mas alla
+c9dd 24 puntos mas alla
+c9e3 seis
+ca06 seis ranuras
+ca19 el color
+ca1b 16 menos: dos casillas atras
+ca1e la fila de abajo
+ca2d la ranura siguiente
+ca3c la linea 1 de la fila
+ca50 siete sitios
+ca5a la otra mitad
+ca60 una casilla de hueco
+ca70 siete sitios
+ca72 dos casillas negras
+ca7a una de hueco
+ca8b en el primero
+ca90 24 puntos por sitio
+caad 48 bytes: seis casillas
+cabb la primera
+cabf tres claves por cabina
+caca tres ranuras
+cad0 esta es la que toca
+cad3 dos casillas a la derecha
+cad7 la clave siguiente
+cae9 su casilla
+caf6 desde la primera
+cafc el color de la tinta
+cb00 aun quedan
+cb03 la ultima
+cb06 la casilla de al lado
+cb1c la primera
+cb20 tres claves por cabina
+cb4b la clave siguiente
+cb4e cuatro bytes por sprite
+cb68 doce bytes: tres sprites
+cb8a cuatro lineas mas abajo
+cb94 cuatro lineas
+cba3 X 96, Y 96, seis casillas
+cbb8 unidades, decenas y centenas
+cbe2 derecha e izquierda
+cbe7 ninguna suelta: nada
+cbf8 no esta pulsado
+cc04 0xFF: ya esta completa
+cc12 el cilindro de la ranura elegida
+cc17 la clave que toca
+cc49 sigue pulsado
+cc52 una a la derecha
+cc58 de la ultima, a la primera
+cc6e una a la izquierda
+cc72 de la primera, a la ultima
+cc77 seis veces: una por ranura
+cc90 hay que quitarla
+cc9b seis ranuras
+cc9d ninguna aun
+cca6 esta vacia: hasta aqui
+ccac un cilindro mas
+ccb4 no hay ninguna detras
+ccbe DE, el hueco; HL, la siguiente
+ccc4 vacia
+cccb cambia de 0 a 1
+ccda tres
+cce1 al azar
+ccea su color
+cd55 el numero del puesto
+cd58 un espacio
+cd62 el degradado 1
+cd68 el dibujo de la cifra
+cd74 otro espacio
+cd79 el degradado 4
+cd81 la fila siguiente
+cd90 el rotulo TRACER
+cd9b los puntos de ahora
+cdb7 nueve bytes mas alla
+cdc1 cuantas hay desde ahi, contando la suya
+cdcc nueve bytes por cada una que baja
+cdd6 las baja
+cdd8 los puntos de ahora
+cdf9 suma 10.000 por cada una
+cdfe le quita la de mas
+ce07 suma 1.000 por cada una
+ce15 suma 100 por cada una
+ce23 suma 10 por cada una
+ce2e y las unidades
+ce33 le quita la de mas
+ce3d fila 19 menos lo que queda
+ce56 derecha e izquierda
+ce65 izquierda
+ce6e ya no faltan letras
+ce7a el degradado 3
+ce87 lados y disparo
+ce92 una vuelta menos
+ce95 se acabo el tiempo
+ce99 aun faltan letras
+ceaa pulsado en la vuelta anterior
+ceb1 donde va la siguiente
+ced5 vuelve a la A
+cee9 la ultima
+cf12 a cero
+cf48 el tercero
+cf59 CONTINUARA ...
+cf86 dos bytes por planeta
+cf91 su direccion
+cf94 y salta
+cf9b fila 11, columna 13
+cfa5 destruido
+cfab fila 10, columna 12
+cfb5 destruido
+cfbb fila 8, columna 15
+cfc5 fila 10, columna 12
+cfcf destruido
+cff0 aun queda
+cffb unidades, decenas y centenas
+d020 una cifra menos
+d02a la siguiente
+d038 26 casillas
+d03a blanco sobre negro
+d042 la fila siguiente
+d050 la lista, en el sitio del bufer
+d06c 0xFF: en el borde
+d084 la vuelta siguiente
+d091 la lista: 512 fichas
+d0a9 entre 0 y 63
+d0ae once bytes por punto
+d10c lo que hay en X
+d111 hacia la izquierda
+d114 lo que hay en Y, sin signo
+d11b hacia arriba
+d11e los dos son 0
+d122 cual es el largo
+d129 en X va recto
+d12e en Y va recto
+d135 el largo
+d13b suma el corto
+d140 no ha pasado
+d143 pasado: le quita el largo
+d152 la X nueva
+d155 la Y nueva
+d16d la direccion de la rutina
+d174 la tabla
+d17c de 0x9800 a 0x9900: con cualquier numero que ponga el bus, 0x9797
+d183 una linea mas abajo
+d189 la primera linea de la fila
+d192 no era del VDP
+d198 una de cada dos
+d1a8 los efectos los mueve otro: aqui, no
+d1c0 6.144 bytes
+d1c9 y los colores
+d1cd la tabla de nombres
+d1d2 BC, 768; E, 0
+d1de el numero siguiente
+d1df hasta 768
+d1ec el bit 6: para escribir
+d1f6 un byte menos
+d202 el bit 6: para escribir
+d20e el siguiente
+d21c sin el bit 6: para leer
+d226 lo guarda
+d234 registro 1|a|valor y registro
+d23c negro
+d23f registro 7
+d249 imagen, interrupciones y sprites de 16x16
+d24d registro 1
+d255 la fila
+d259 hay alguna pulsada: vuelta a empezar
+d25d de la 9 a la 0
+d262 1.500
+d266 diez filas
+d26c algo pulsado
+d26f otra fila
+d273 una interrupcion menos
+d27e sin el bit 7
+d286 era la ultima
+d291 por ocho
+d297 DE, el dibujo
+d2a0 ocho lineas
+d2a2 una linea
+d2aa los colores se quedan como estan
+d2b9 ocho bytes por degradado
+d2c5 HL, el degradado
+d2ce ocho lineas
+d2d0 un color por linea
+d2d8 vuelve a los dibujos
+d2dc la columna siguiente
+d2e1 el atributo
+d2e6 vuelve a los dibujos
+d2fa la casilla siguiente
+d327 los dibujos se escriben desde 0x4000
+d329 ocho bytes por casilla
+d337 la linea, entre ocho
+d33b los cinco bits altos, a la parte alta
+d341 el punto dentro del byte
+d344 la columna
+d34b los tres bajos de la linea, por 32
+d355 la linea dentro de la casilla
+d358 la fila
+d35f para escribir
+d363 el punto dentro del byte
+d367 la columna, por ocho
+d374 el punto
+d37b su byte
+d38c lo cambia
+d3a8 las lineas
+d3b5 las casillas de ancho
+d3be lo cambia 0xD3A9
+d3c0 lo cambia 0xD3B7
+d3ca un byte
+d3cf la columna siguiente
+d3d9 una linea menos
+d3e3 lo cambia 0xD3B2
+d3e5 lo cambia 0xD3BA
+d3f2 un atributo
+d3fd la columna siguiente
+d404 la fila siguiente
+d410 la tinta: 0 a 7
+d418 con brillo
+d422 el color de la tinta, a la mitad alta
+d42c el papel
+d43a con brillo
+d444 el color del papel
+d447 los junta
+d464 por dos
+d468 mas el de antes: por tres
+d46b por dos
+d472 por ocho mas
+d478 mas el de antes
+d47c lo mezcla y resta
+d487 el primero, y los demas copian al de delante
+d490 el bit, a su sitio en la instruccion
+d49e la fila
+d4a7 el bit lo ha puesto 0xD49A
+d4b3 algo pulsado
+d4b9 otra fila
+d4bf el bit que esta a 0
+d4c2 lo busca
+d4c8 la fila por ocho mas el bit
+d4d6 1: la palanca
+d4da los bits entran por la derecha
+d4e5 disparo
+d4f0 arriba
+d4fb abajo
+d511 derecha
+d520 las nueve posiciones de la palanca
+d525 0, pulsado
+d52d no
+d530 disparo
+d537 suelta
+d539 pulsada
+d547 la pagina 0
+d54e y la 1
+d558 la ultima
+d55d la ranura primaria
+d564 ampliada
+d56b el principio de la pagina
+d57a si es RAM, ya esta
+d57e la anterior
+d586 la primera de las cuatro
+d58a la secundaria, a los bits 2 y 3
+d58e y el bit 7: ampliada
+d594 mas la primaria
+d5a6 si es RAM, ya esta
+d5aa la siguiente
+d5ab cuatro
+d5b4 el principio de la pagina
+d5b7 el principio de esta misma busqueda
+d5ba dieciseis bytes
+d5bf los copia
+d5c3 y los repasa
+d5c5 lo que se lee|lo que se ha escrito|no es RAM
+d5d3 el bit 7: la ranura esta ampliada
+d5d6 las ranuras puestas|quita las de esa pagina|pone la nueva
+d5e1 la ranura primaria
+d5e6 la copia que guarda el sistema
+d5f2 la direccion: su pagina, en los dos bits altos
+d5f8 una mascara con esa pagina
+d5fa dos bits por pagina
+d602 la mascara, al reves
+d605 la ranura primaria
+d608 0x55 por cada una: la ranura, repetida en las cuatro paginas
+d610 y se queda con los dos bits de la pagina
+d617 los dos bits altos
+d61c la ranura que se quiere
+d61d las que hay ahora
+d623 pone esa ranura en la pagina 3
+d626 la secundaria
+d62b repetida en las cuatro paginas
+d633 se queda con los dos bits de la pagina
+d637 la mascara, al reves
+d638 el registro se lee cambiado
+d63d quita la de esa pagina
+d63e pone la nueva
+d643 y devuelve la pagina 3
+d646 la primaria, sola
+d655 0xFF, acabado
+d65b el del canal B
+d662 el del canal C
+d670 lo que le queda
+d688 es el mismo: lo vuelve a empezar
+d68c el que suena pesa mas
+d69d es el mismo
+d6a1 el que suena pesa mas
+d6b2 es el mismo
+d6bf dos bytes por efecto
+d6c7 su direccion
+d6e3 deja pasar el tono
+d6e8 deja pasar el ruido
+d6ed dos bytes de periodo por canal
+d6fd deja pasar el tono
+d702 deja pasar el ruido
+d707 el canal C
+d717 deja pasar el tono
+d71c deja pasar el ruido
+d727 volumen 0, por si ha acabado
+d72b no hay efecto: Z
+d72f al volumen
+d738 los dos bits bajos
+d73e el periodo
+d745 los tres bits: ruido, tono y uno que nadie mira
+d74c el registro 0
+d750 su valor
+d754 el siguiente
+d793 el degradado 2
+d797 columna 9
+d7a1 columna 3
+d7ab columna 6
+d7b7 columna 6
+d7c7 columna 6
+d85a la partitura
+d879 lo que toca el canal
+d87e 0xFFFF
+d895 la cuarta: la forma del volumen
+d8a3 las copia
+d8b1 el mezclador
+d8ba el ruido
+d8c4 canal B
+d8c9 canal C
+d8d0 volumen 0
+d8db 0: callado
+d8f6 tres canales
+d905 no ha acabado la nota
+d90e la cuenta de la nota nueva
+d916 el periodo de la nota
+d91d 0xFF detras de la nota
+d923 0: un nop en 0xD8CE, para que no se enciendan las interrupciones
+d92a 0xFB: el ei otra vez
+d938 B vale 3 en el primer canal
+d941 encendida, apagada
+d956 doce bytes por canal
+d97c 0xFF: se acabo
+d989 el bit 2: ruido
+d98e tono y ruido
+d992 solo tono
+d9a9 los dos bits bajos: la parte alta del periodo
+d9af los cuatro altos: el volumen
+d9c0 la parte baja
+d9c6 la parte alta
+d9cc la nota que suena|||su periodo
+d9d7 el paso
+d9df el volumen
+d9e4 el registro 0 a 13
+998b quieto: no hay nada que mover
+9ada parado: se queda como esta
+9ae0 negativo, a un lado; positivo, al otro
+9a90 el punto dentro de la columna
+9ac3 el punto dentro de la columna
+9aa7 el numero de siempre
+9aac la columna 3
+9a22 el nombre 0
+9d1b y a cero
+9d3a hasta el 12
+9d45 hasta el 44
+9db4 hasta las 32
+9dbe los planetas van del 1 al 3
+9dc7 su pareja de datos
+9e08 de 10 a 16, de dos en dos, por ocho
+9e41 la espera ya ha acabado
+9e59 la casilla de su tipo
+9e62 cinco bits: uno por mando
+9ea7 las dos apretadas: ni acelera ni frena
+9ece hacia el otro lado
+9ed5 aun va hacia la derecha: que frene
+9ee0 en el suelo
+9ef0 no: puede ser una cabina
+9f06 miraba a la derecha
+9f1a no hay salto que mover
+9f1f ya se ha posado
+9f3e sigue en el aire
+9f85 si, encogido
+9f8a si, encogido
+9f91 parado
+9fa5 mira a la derecha
+9fda ninguna: apagada
+9fee aun no ha girado
+a009 y ese es su sitio
+a014 aun no ha girado
+a01e la otra
+a03a mira a la derecha
+a067 nada que mover
+a090 nada que mover
+a0b3 rebota
+a0fc aun sube
+a118 se acabo la espera
+a130 fuera: que nazca otro
+a13d a caer
+a142 en las ocho primeras vueltas
+a150 ya esta a su altura
+a185 aun cae
+a195 esta saltando
+a1a5 no: corre hacia la derecha
+a1b1 el tanque esta demasiado alto
+a1be la linea 112
+a1dc fin del salto
+a20e no se sale
+a22b ya va a tope
+a24a ya va a tope
+a2c7 cual de las dos llevaba
+a2ed la onda
+a2f5 el paso siguiente
+a334 a los seis cuadros, otro estallido
+a33c ha nacido otra cosa: no es explosion
+a347 el sitio de su dibujo
+d56c el principio
+d58b la secundaria
+d5d8 solo cambia los dos bits de esa pagina
+d5e2 la mascara de las otras paginas
+d5f3 a los dos bits bajos
+d5fb la pagina siguiente
+d607 una vuelta de mas: empieza en 0xAB
+d609 0xAB mas 0x55 es 0
+d616 la direccion
+d625 la ranura
+d62d una vez por ranura
+d63f y se escribe tal cual
+d649 que la interrupcion no los toque
+d656 0: acabado
+d663 aun suena alguno
+d672 suena en el
+d678 lo que le queda
+d680 lo que le queda
+d689 lo empieza otra vez
+d69e lo empieza otra vez
+d6b3 lo empieza otra vez
+d6c6 su casilla en la tabla
+d6e0 sin tono
+d6e5 sin ruido
+d6fa sin tono
+d6ff sin ruido
+d714 sin tono
+d719 sin ruido
+d729 el primer byte del paso
+d731 cuatro veces: el volumen
+d747 los bits 3 y 2, al acarreo y a Z
+d799 COMANDO TRACER
+d7a3 ESCRITO POR
+d7ad GRAFICOS
+d7bd fila 14
+d7c9 columna 6
+d87f fin de la partitura
+d8a5 la que toca la musica
+d8ab 40 interrupciones
+d939 solo el primero
+d97d fin del efecto
+d98a con ruido o sin el
+d9aa los dos bits de mas peso
+d9b2 cuatro veces: el volumen
+d9c1 la parte baja del periodo
+d9c7 el registro siguiente
+aac6 dos bytes por dibujo
+ab14 41 vueltas: desaparece
+ab1f se ha salido por arriba: no se pinta
+ab3c cinco cascotes
+abee explotando no se choca
+ac21 124: ya ha pasado
+ac3f cinco enemigos
+ac6e 124: ya ha pasado
+ac76 de 7 a 10
+ac88 un punto mas que quitar
+ac9f tres disparos
+acd6 doce puntos de margen
+acf7 desde el tipo 11
+acfe de 10 a 120
+ad2a de momento, ni una cosa ni otra
+ad50 ocho puntos por encima
+ad56 y otros ocho de margen
+ad62 124: ya la ha pasado
+ad6b encogido o cayendo de lado
+ad80 desde aqui, abajo despega
+ad94 doce por encima
+adc9 24 por debajo
+adcf de 8 a 24
+addb 124: ya la ha pasado
+adfc doce puntos antes
+ae02 cuatro despues
+cd56 el degradado 0
+cd93 con colores
+cdde seis cifras
+cdf2 una vuelta de mas, que luego se quita
+cdfa una por cada unidad de la cifra
+ce11 centenas
+ce1f decenas
+ce38 0: no ha entrado
+ce57 las dos o ninguna
+ce72 letras que faltan
+ce91 1.500
+cea8 suelto en la vuelta anterior
+ced2 la siguiente
+cee3 la anterior
+cf8a su rutina
+cf9e el dibujo de Alfard
+cfae el dibujo de Zorax
+cfbe la parte de arriba
+cfc8 y el resto
+d026 no ha hecho falta restar de la otra
+d05c ya toca salir
+d068 parado en el borde de arriba
+d06e parado en el borde de abajo
+d076 ahi se queda
+d07b ahi se queda
+a782 linea par
+ad68 al empezar el rebote

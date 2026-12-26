@@ -1,0 +1,7 @@
+# Hecho por tools/notas_datos.py
+B 0x8a00 ===== EL TERCIO DE ARRIBA DE LA PANTALLA =====
+B 0x8a00 0xB967 lo copia a la VRAM. Al empezar a jugar, el fondo lejano ocupa este sitio; por eso, antes de volver al menu, 0xB995 lee el marco de la VRAM.
+D 0x8a00 0x9200 marco_dibujo 256 casillas de 8x8, por filas
+F 0x8a00 8
+D 0x9200 0x9300 marco_colores Un color del MSX por casilla
+F 0x9200 32

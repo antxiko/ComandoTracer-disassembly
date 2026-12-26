@@ -1,0 +1,114 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0xce20 ===== LLEVA DOS FICHEROS DEBAJO DE LA BIOS Y DEL BASIC =====
+B 0xce20 Va al final del segundo BIN. El cargador lo llama dos veces. La primera, con el segundo fichero recien cargado: lleva 0x8E20-0xCE1F a la RAM de la
+B 0xce20 pagina 1 (0x4000). La segunda, con el tercero en 0xA5AE: antes copia los primeros 6.030 bytes de la BIOS a 0x8E20, justo delante, y lo lleva todo a
+B 0xce20 la RAM de la pagina 0. Asi el juego puede llamar a la BIOS y tener RAM a la vez. Hacen falta 64 KB.
+L 0xce20 traslada
+L 0xce33 traslada_2
+L 0xce6f mueve 16 KB desde 0x8E20
+D 0xce81 0xce82 destino La pagina de destino: 0x40 y despues 0
+L 0xce82 que_ranura_hay B, la pagina: devuelve la ranura que tiene puesta
+L 0xce89 que_ranura_hay_2
+L 0xce8d que_ranura_hay_3
+L 0xcea5 que_ranura_hay_4
+L 0xcea9 que_ranura_hay_5
+L 0xceaf busca_ram De la ranura 3 a la 0, y en las ampliadas, cada una de las cuatro
+L 0xceb1 busca_ram_2
+L 0xced2 busca_ram_3
+L 0xcedd busca_ram_en_la_ampliada
+L 0xcede busca_ram_en_la_ampliada_2
+L 0xcf08 hay_ram Copia dieciseis bytes de esta busqueda y mira si se han quedado
+L 0xcf1c hay_ram_2
+D 0xcf24 0xcf27 variables Pagina, ranura primaria y secundaria que se prueban
+F 0xcf24 1
+L 0xcf27 pon_la_ranura
+L 0xcf34 pon_la_ranura_ampliada
+L 0xcf47 calcula_la_ranura
+L 0xcf51 calcula_la_ranura_2
+L 0xcf62 calcula_la_ranura_3
+L 0xcf6c escribe_la_ampliada
+L 0xcf84 escribe_la_ampliada_2
+D 0xcfa0 0xcfa1 resto Un ret de mas, detras del final
+C 0xce21 0x40 la primera vez
+C 0xce25 la primera vez no hace falta la BIOS
+C 0xce28 desde el principio de la BIOS
+C 0xce2b justo delante de los sprites
+C 0xce2e 6.030 bytes
+C 0xce33 pagina 0
+C 0xce3b pagina 1
+C 0xce43 la RAM de la pagina 0
+C 0xce50 la RAM de la pagina 1
+C 0xce58 con las dos puestas, copia
+C 0xce5e y vuelve a poner la BIOS
+C 0xce64 y el BASIC
+C 0xce6f el segundo fichero, o la BIOS y el tercero
+C 0xce72 16.384
+C 0xce79 E, 0
+C 0xce7c la proxima vez, a la pagina 0
+C 0xce82 las ranuras puestas
+C 0xce87 baja sus dos bits
+C 0xce8d la primaria
+C 0xce97 si esta ampliada, el bit 7
+C 0xce9c cuatro mas alla, su registro secundario
+C 0xcea9 la secundaria, a los bits 2 y 3
+C 0xceaf la ultima
+C 0xcebb ampliada
+C 0xcecb la pone y prueba
+C 0xced1 si es RAM, ya esta
+C 0xced5 la anterior
+C 0xcee1 la secundaria, a los bits 2 y 3
+C 0xcee5 y el bit 7: ampliada
+C 0xcefd si es RAM, ya esta
+C 0xcf02 cuatro
+C 0xcf11 dieciseis
+C 0xcf16 los copia
+C 0xcf1c lo que se lee
+C 0xcf1d lo que se ha escrito
+C 0xcf1e no es RAM
+C 0xcf2a el bit 7: la ranura esta ampliada
+C 0xcf2d las ranuras puestas
+C 0xcf2f quita las de esa pagina
+C 0xcf30 pone la nueva
+C 0xcf3e la copia que guarda el sistema
+C 0xcf49 la direccion: su pagina, en los dos bits altos
+C 0xcf4f una mascara con esa pagina
+C 0xcf58 la mascara, al reves
+C 0xcf5c la ranura primaria
+C 0xcf60 0x55 por cada una: la ranura, repetida en las cuatro paginas
+C 0xcf67 se queda con los dos bits de la pagina
+C 0xcf6e los dos bits altos
+C 0xcf74 las que hay ahora
+C 0xcf7a pone esa ranura en la pagina 3
+C 0xcf7d la secundaria
+C 0xcf8a se queda con los dos bits de la pagina
+C 0xcf8d la mascara, al reves
+C 0xcf8f el registro se lee cambiado
+C 0xcf94 quita la de esa pagina
+C 0xcf95 pone la nueva
+C 0xcf9a y devuelve la pagina 3
+C 0xce38 guarda la ranura de la BIOS
+C 0xce40 guarda la ranura del BASIC
+C 0xce44 guarda la pagina que se cambia
+C 0xce4a la ranura que se prueba, donde la mira BASIC
+C 0xce4d guarda la RAM de la pagina 0
+C 0xce52 guarda la pagina que se cambia
+C 0xce5b la ranura de la BIOS
+C 0xce67 la ranura del BASIC
+C 0xce75 la primera pagina de destino: 0x40 en la primera llamada, 0 en la segunda
+C 0xce7d guarda la primera pagina de destino: 0x40 en la primera llamada, 0 en la segunda
+C 0xce92 si cada ranura primaria esta ampliada
+C 0xceb1 guarda la ranura primaria que se prueba
+C 0xceb7 si cada ranura primaria esta ampliada
+C 0xcebf la pagina que se cambia
+C 0xcec5 la ranura primaria que se prueba
+C 0xcec8 guarda la ranura que se prueba, donde la mira BASIC
+C 0xced2 la ranura primaria que se prueba
+C 0xced9 guarda la ranura que se prueba, donde la mira BASIC
+C 0xcede guarda la ranura secundaria que se prueba
+C 0xcee8 la ranura primaria que se prueba
+C 0xceed la pagina que se cambia
+C 0xcef4 guarda la ranura que se prueba, donde la mira BASIC
+C 0xcefe la ranura secundaria que se prueba
+C 0xcf08 la pagina que se cambia
+L 0xce86 que_ranura_hay_1
+L 0xcea2 que_ranura_hay_3_1

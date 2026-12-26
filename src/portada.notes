@@ -1,0 +1,56 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x9c40 ===== LA PANTALLA DE CARGA =====
+B 0x9c40 El primer BIN de la cinta. BLOAD"CAS:",R lo deja en 0x9C40 y salta a 0xB740.
+D 0x9c40 0xb440 dibujo 256x192: 6.144 bytes, casilla a casilla
+F 0x9c40 8
+D 0xb440 0xb740 colores Un atributo del Spectrum por casilla
+F 0xb440 32
+L 0xb740 pinta_la_portada La direccion de arranque
+L 0xb75e portada_dibujo
+L 0xb772 portada_colores
+L 0xb778 portada_ocho_lineas
+L 0xb790 portada_nombres
+L 0xb7b0 color_del_spectrum E, un atributo; devuelve en A el color del MSX
+L 0xb7c3 tinta_sin_brillo
+L 0xb7c6 tinta
+L 0xb7e5 papel_sin_brillo
+L 0xb7e8 papel
+D 0xb7ee 0xb7f6 colores_sin_brillo Los del Spectrum en el MSX
+F 0xb7ee 8
+D 0xb7f6 0xb7fe colores_con_brillo Los mismos, con brillo
+F 0xb7f6 8
+D 0xb7fe 0xb7ff resto Un byte de mas, que nadie lee
+C 0xb740 espera al borrado de la pantalla
+C 0xb743 el puerto del VDP
+C 0xb745 registro 1: imagen apagada
+C 0xb74d VRAM 0x0000 para escribir: los dibujos
+C 0xb754 HL y DE hacen de direccion de VRAM
+C 0xb758 el dibujo
+C 0xb75b 6.144 bytes
+C 0xb75e un byte
+C 0xb75f a la VRAM
+C 0xb761 el siguiente
+C 0xb764 hasta acabarlos
+C 0xb769 VRAM 0x2000 para escribir: los colores
+C 0xb770 768 casillas; C ya es 0
+C 0xb772 un atributo
+C 0xb773 en colores del MSX
+C 0xb776 ocho lineas del mismo color
+C 0xb77e la casilla siguiente
+C 0xb786 VRAM 0x1800 para escribir: los nombres
+C 0xb78d otra vez 768
+C 0xb78f desde el 0
+C 0xb793 el siguiente
+C 0xb79a otro borrado
+C 0xb79e registro 1: imagen encendida, sprites de 16x16
+C 0xb7a6 registro 7: borde negro
+C 0xb7ae vuelve al BASIC
+C 0xb7b3 la tinta
+C 0xb7b8 el brillo
+C 0xb7bd con brillo
+C 0xb7c7 a la mitad alta
+C 0xb7d1 el papel
+C 0xb7da el brillo
+C 0xb7ea los junta
+C 0xb778 a la VRAM
+C 0xb791 a la VRAM

@@ -1,0 +1,151 @@
+# Variables del programa y direcciones del VDP. Lo que va detras es lo que guarda cada una.
+0x9AF7 la pila del principio, para volver al menu desde cualquier sitio
+0x9798 la rutina de la interrupcion
+0xA802 la X del planeta que cae a la izquierda de la pantalla
+0xA804 vueltas hasta poder disparar otra vez
+0xA806 vueltas que le quedan a la explosion del tanque; 0, vivo
+0xA807 cuenta los nacimientos: uno de cada ocho puede ser un objeto
+0xA808 el color del ultimo cilindro que ha salido: 0, 1 o 2
+0xA809 parpadeo de lo invulnerable
+0xA831 la velocidad del tanque partida por dos
+0xA8F0 el tipo de la llama del escape
+0xA95A la X del tanque en el planeta
+0xA95C la Y del tanque
+0xA95D la velocidad del tanque
+0xA980 el tipo del segundo enemigo, el unico sitio donde salen los objetos
+0xB09C la ultima ranura ocupada; 0xFF, ninguna
+0xB0A3 0xFF: el tanque esta encima de la plataforma
+0xB0A4 0xFF: el tanque esta delante de una cabina
+0xB0FF cuenta interrupciones de cuatro en cuatro
+0xB220 por que linea de la pantallita va el borrado
+0xB222 vueltas que le quedan a la ayuda
+0xB224 0xFF: disparo continuo
+0xB225 0xFF: invulnerable
+0xB30D las unidades del reloj, en dieciseisavos de cifra
+0xB30E las decenas del reloj
+0xB30F las centenas del reloj
+0xB310 pasos que le faltan a la cifra de las decenas para acabar de girar
+0xB311 pasos que le faltan a la cifra de las centenas para acabar de girar
+0xB312 0: el reloj no corre
+0xB313 vueltas que el reloj se queda parado
+0xB3CE la energia que queda por quitar
+0xB3CF la energia: 48 como mucho
+0xB3F2 las vidas que quedan
+0xB474 el paso del parpadeo del marcador
+0xB4B1 el parpadeo del aviso de cilindro
+0xB586 que cifra de los puntos toca pintar
+0xBA94 por que punto va el fondo lejano
+0xBA98 por que punto va la franja del suelo
+0xBD7F la tecla de izquierda
+0xBD80 la tecla de derecha
+0xBD81 la tecla de arriba
+0xBD82 la tecla de abajo
+0xBD83 la tecla de disparo
+0xBD84 la tecla de reinicio
+0xBD85 la tecla de pausa
+0xBE17 0, teclado; 1, palanca
+0xBFBE cuenta para que la luz de mayusculas parpadee
+0xC319 la cifra del rotulo FASE
+0xC359 la velocidad del punto de mira en X
+0xC35A la velocidad del punto de mira en Y
+0xC367 0xFF: Zorax destruido
+0xC368 0xFF: Alfard destruido
+0xC369 0xFF: Grisum destruido
+0xC36A el planeta: 1, Alfard; 2, Zorax; 3, Grisum
+0xCCFB la casilla de la plataforma en el radar
+0xCCFD parpadeo de los colores de la cabina
+0xCCFE el parpadeo de la plataforma en el radar; 0xFF, aun no se puede despegar
+0xCCFF que ranura esta elegida
+0xCD00 el numero de la cabina
+0xCD01 0xFF: las tres ranuras de la cabina estan completas
+0xCEFB la inicial que se ve
+0xCEFC cuantas marcas quedan por debajo, contando la nueva; 0, no entra
+0xCEFD donde se pinta la inicial
+0xCF81 la instruccion que enciende un punto (or e)
+0xCF82 la instruccion que cambia un punto (xor e)
+0xD164 el paso en diagonal de la recta
+0xD166 el paso recto de la recta
+0xD1B4 parpadeo: una interrupcion de cada dos
+0xD1B5 0xFF: los efectos los esta moviendo otro
+0xD38C la instruccion que pone el punto
+0xD485 el azar
+0xD486 el azar, parte alta
+0xD53B las teclas: 0, pulsada. Bits 0 a 4: derecha, izquierda, abajo, arriba y disparo
+0xD53C las teclas de la vuelta anterior
+0xD5CD la pagina que se cambia: 0 o 0x40
+0xD5CE la ranura primaria que se prueba
+0xD5CF la ranura secundaria que se prueba
+0xD75C los registros del chip de sonido
+0xD76A por donde va el efecto del canal A
+0xD76C por donde va el efecto del canal B
+0xD76E por donde va el efecto del canal C
+0xD770 que efecto suena en el canal A
+0xD771 que efecto suena en el canal B
+0xD772 que efecto suena en el canal C
+0xD9EA por donde va la partitura
+0xD9EC el principio de la partitura
+0xD9EE lo que dura cada paso de un efecto de la musica
+0xD9EF el estado de la luz de mayusculas
+0xF934 la ranura que se prueba, donde la mira BASIC
+0xFCC1 si cada ranura primaria esta ampliada
+0xFCC5 las copias de los registros de ranura secundaria
+0xCE81 la primera pagina de destino: 0x40 en la primera llamada, 0 en la segunda
+0xCF24 la pagina que se cambia
+0xCF25 la ranura primaria que se prueba
+0xCF26 la ranura secundaria que se prueba
+0xF931 la ranura de la BIOS
+0xF932 la RAM de la pagina 0
+0xF933 la ranura del BASIC
+# Tablas y fichas
+0x8000 la primera de las 32 cosas fijas
+0x9600 la lista de direcciones de linea
+0x9680 la lista de lineas del fondo lejano
+0x9AF9 las 40 lineas de la llanura
+0xA7C0 la distancia entre cabinas y cuantas, por planeta
+0xA7C6 la tabla de rutinas por tipo
+0xA7F6 los seis cuadros de la explosion
+0xA80A la onda de la X y de la Y
+0xA81A las ocho velocidades al azar
+0xA822 los escalones del salto
+0xA832 los dos dibujos de la llama, mirando a la derecha
+0xA836 los dos dibujos de la llama, mirando a la izquierda
+0xA83A los ocho dibujos del tanque
+0xA84A los cuatro dibujos de cada tipo
+0xA8EA la ficha 0: la llama
+0xA8FA la ficha 1: el primer disparo
+0xA92A la ficha 4: la primera bala
+0xA96A la ficha 8: el primer enemigo
+0xA97A la ficha 9: el segundo enemigo o un objeto
+0xA9BA el primer cascote
+0xAB4F las velocidades de los cinco cascotes
+0xAB59 la caida de los cascotes
+0xAB5D la caida, a partir del 0
+0xAB6E los cuatro dibujos del cascote
+0xABB6 la tabla de nacimientos
+0xABDE la tabla de lo que da cada objeto
+0xABBE los cuatro enemigos del planeta
+0xAD17 los puntos por tipo, desde el 11
+0xAED5 los tres colores: 2, 4 y 7
+0xB09D las seis ranuras
+0xB475 los colores del parpadeo del marcador
+0xB479 los colores del parpadeo de la plataforma
+0xB57A las seis cifras de los puntos
+0xB57F la ultima cifra de los puntos
+0xB581 lo que se suma, en cinco cifras
+0xBA99 la X de las diez estrellas
+0xBA8D los colores de la columna
+0xC325 las fichas del punto de mira
+0xCD02 una ficha para pintar en la cabina
+0xCD12 las claves de las cabinas
+0x66A8 la tabla de las mejores marcas
+0x5AA1 el tambor de cifras
+0xD2FF los cinco degradados de las letras
+0xD39B los ocho puntos de un byte
+0xD44A los colores del MSX sin brillo
+0xD452 los colores del MSX con brillo
+0xD774 la tabla de efectos
+0xDA0E la ficha del primer canal
+0xD9F0 las tres formas del volumen
+0x9200 las casillas del fondo, ya convertidas
+0x8200 el mapa del fondo, ya repartido
+0x8A00 el bufer del fondo lejano

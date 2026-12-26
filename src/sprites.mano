@@ -1,0 +1,207 @@
+# Hecho por tools/notas_datos.py
+B 0x178e ===== LOS DIBUJOS QUE SE MUEVEN =====
+B 0x178e Cada byte de dibujo va precedido de su mascara. Las lineas van de dos en dos: la primera de izquierda a derecha y la segunda de
+B 0x178e derecha a izquierda, para que 0xA5F5 no tenga que volver al principio. De lo que se mueve hay cuatro copias, corridas 0, 2, 4 y 6 puntos.
+B 0x178e En la cinta cargan en 0xA5AE; 0xCE6F los trae aqui, a la RAM de debajo de la BIOS, detras de una copia de sus primeros 6.030 bytes.
+D 0x178e 0x17ee tanque_0 El tanque, 24x16: rodando a la derecha, 1 de 4
+F 0x178e 24
+D 0x17ee 0x184e tanque_1 El tanque, 24x16: rodando a la derecha, 2 de 4
+F 0x17ee 24
+D 0x184e 0x18ae tanque_2 El tanque, 24x16: rodando a la derecha, 3 de 4
+F 0x184e 24
+D 0x18ae 0x190e tanque_3 El tanque, 24x16: rodando a la derecha, 4 de 4
+F 0x18ae 24
+D 0x190e 0x196e tanque_4 El tanque, 24x16: encogido a la derecha
+F 0x190e 24
+D 0x196e 0x19ce tanque_5 El tanque, 24x16: rodando a la izquierda, 1 de 4
+F 0x196e 24
+D 0x19ce 0x1a2e tanque_6 El tanque, 24x16: rodando a la izquierda, 2 de 4
+F 0x19ce 24
+D 0x1a2e 0x1a8e tanque_7 El tanque, 24x16: rodando a la izquierda, 3 de 4
+F 0x1a2e 24
+D 0x1a8e 0x1aee tanque_8 El tanque, 24x16: rodando a la izquierda, 4 de 4
+F 0x1a8e 24
+D 0x1aee 0x1b4e tanque_9 El tanque, 24x16: encogido a la izquierda
+F 0x1aee 24
+D 0x1b4e 0x1c0e cabina_0 Cabina, 32x24, corrida 0 puntos
+F 0x1b4e 16
+D 0x1c0e 0x1cce cabina_1 Cabina, 32x24, corrida 2 puntos
+F 0x1c0e 16
+D 0x1cce 0x1d8e cabina_2 Cabina, 32x24, corrida 4 puntos
+F 0x1cce 16
+D 0x1d8e 0x1e4e cabina_3 Cabina, 32x24, corrida 6 puntos
+F 0x1d8e 16
+D 0x1e4e 0x1f0e plataforma_0 Plataforma, 32x24, corrida 0 puntos
+F 0x1e4e 16
+D 0x1f0e 0x1fce plataforma_1 Plataforma, 32x24, corrida 2 puntos
+F 0x1f0e 16
+D 0x1fce 0x208e plataforma_2 Plataforma, 32x24, corrida 4 puntos
+F 0x1fce 16
+D 0x208e 0x214e plataforma_3 Plataforma, 32x24, corrida 6 puntos
+F 0x208e 16
+D 0x214e 0x220e piedra_0 Piedra, 32x24, corrida 0 puntos
+F 0x214e 16
+D 0x220e 0x22ce piedra_1 Piedra, 32x24, corrida 2 puntos
+F 0x220e 16
+D 0x22ce 0x238e piedra_2 Piedra, 32x24, corrida 4 puntos
+F 0x22ce 16
+D 0x238e 0x244e piedra_3 Piedra, 32x24, corrida 6 puntos
+F 0x238e 16
+D 0x244e 0x246e bala_0 Bala enemiga, 16x8, corrida 0 puntos
+F 0x244e 16
+D 0x246e 0x248e bala_1 Bala enemiga, 16x8, corrida 2 puntos
+F 0x246e 16
+D 0x248e 0x24ae bala_2 Bala enemiga, 16x8, corrida 4 puntos
+F 0x248e 16
+D 0x24ae 0x24ce bala_3 Bala enemiga, 16x8, corrida 6 puntos
+F 0x24ae 16
+D 0x24ce 0x24de disparo_dibujo Disparo del tanque, 8x8
+F 0x24ce 16
+D 0x24de 0x24ee llama_0 Llama del escape, 8x8: mirando a la derecha, corta
+F 0x24de 16
+D 0x24ee 0x24fe llama_1 Llama del escape, 8x8: mirando a la derecha, larga
+F 0x24ee 16
+D 0x24fe 0x250e llama_2 Llama del escape, 8x8: mirando a la izquierda, corta
+F 0x24fe 16
+D 0x250e 0x251e llama_3 Llama del escape, 8x8: mirando a la izquierda, larga
+F 0x250e 16
+D 0x251e 0x257e tipo_07_0 Tipo 7, POW, 24x16, corrido 0 puntos
+F 0x251e 24
+D 0x257e 0x25de tipo_07_1 Tipo 7, POW, 24x16, corrido 2 puntos
+F 0x257e 24
+D 0x25de 0x263e tipo_07_2 Tipo 7, POW, 24x16, corrido 4 puntos
+F 0x25de 24
+D 0x263e 0x269e tipo_07_3 Tipo 7, POW, 24x16, corrido 6 puntos
+F 0x263e 24
+D 0x269e 0x26fe tipo_08_0 Tipo 8, objeto del reloj, 24x16, corrido 0 puntos
+F 0x269e 24
+D 0x26fe 0x275e tipo_08_1 Tipo 8, objeto del reloj, 24x16, corrido 2 puntos
+F 0x26fe 24
+D 0x275e 0x27be tipo_08_2 Tipo 8, objeto del reloj, 24x16, corrido 4 puntos
+F 0x275e 24
+D 0x27be 0x281e tipo_08_3 Tipo 8, objeto del reloj, 24x16, corrido 6 puntos
+F 0x27be 24
+D 0x281e 0x287e tipo_09_0 Tipo 9, cilindro de color, 24x16, corrido 0 puntos
+F 0x281e 24
+D 0x287e 0x28de tipo_09_1 Tipo 9, cilindro de color, 24x16, corrido 2 puntos
+F 0x287e 24
+D 0x28de 0x293e tipo_09_2 Tipo 9, cilindro de color, 24x16, corrido 4 puntos
+F 0x28de 24
+D 0x293e 0x299e tipo_09_3 Tipo 9, cilindro de color, 24x16, corrido 6 puntos
+F 0x293e 24
+D 0x299e 0x29fe tipo_10_0 Tipo 10, objeto de ayuda, 24x16, corrido 0 puntos
+F 0x299e 24
+D 0x29fe 0x2a5e tipo_10_1 Tipo 10, objeto de ayuda, 24x16, corrido 2 puntos
+F 0x29fe 24
+D 0x2a5e 0x2abe tipo_10_2 Tipo 10, objeto de ayuda, 24x16, corrido 4 puntos
+F 0x2a5e 24
+D 0x2abe 0x2b1e tipo_10_3 Tipo 10, objeto de ayuda, 24x16, corrido 6 puntos
+F 0x2abe 24
+D 0x2b1e 0x2b7e tipo_11_0 Tipo 11, enemigo de Zorax que asoma del suelo, 24x16, corrido 0 puntos
+F 0x2b1e 24
+D 0x2b7e 0x2bde tipo_11_1 Tipo 11, enemigo de Zorax que asoma del suelo, 24x16, corrido 2 puntos
+F 0x2b7e 24
+D 0x2bde 0x2c3e tipo_11_2 Tipo 11, enemigo de Zorax que asoma del suelo, 24x16, corrido 4 puntos
+F 0x2bde 24
+D 0x2c3e 0x2c9e tipo_11_3 Tipo 11, enemigo de Zorax que asoma del suelo, 24x16, corrido 6 puntos
+F 0x2c3e 24
+D 0x2c9e 0x2cfe tipo_12_0 Tipo 12, enemigo de Zorax que cae a la altura del tanque, 24x16, corrido 0 puntos
+F 0x2c9e 24
+D 0x2cfe 0x2d5e tipo_12_1 Tipo 12, enemigo de Zorax que cae a la altura del tanque, 24x16, corrido 2 puntos
+F 0x2cfe 24
+D 0x2d5e 0x2dbe tipo_12_2 Tipo 12, enemigo de Zorax que cae a la altura del tanque, 24x16, corrido 4 puntos
+F 0x2d5e 24
+D 0x2dbe 0x2e1e tipo_12_3 Tipo 12, enemigo de Zorax que cae a la altura del tanque, 24x16, corrido 6 puntos
+F 0x2dbe 24
+D 0x2e1e 0x2e7e tipo_13_0 Tipo 13, enemigo de Zorax que corre y salta, 24x16, corrido 0 puntos
+F 0x2e1e 24
+D 0x2e7e 0x2ede tipo_13_1 Tipo 13, enemigo de Zorax que corre y salta, 24x16, corrido 2 puntos
+F 0x2e7e 24
+D 0x2ede 0x2f3e tipo_13_2 Tipo 13, enemigo de Zorax que corre y salta, 24x16, corrido 4 puntos
+F 0x2ede 24
+D 0x2f3e 0x2f9e tipo_13_3 Tipo 13, enemigo de Zorax que corre y salta, 24x16, corrido 6 puntos
+F 0x2f3e 24
+D 0x2f9e 0x2ffe tipo_14_0 Tipo 14, enemigo de Zorax que persigue, 24x16, corrido 0 puntos
+F 0x2f9e 24
+D 0x2ffe 0x305e tipo_14_1 Tipo 14, enemigo de Zorax que persigue, 24x16, corrido 2 puntos
+F 0x2ffe 24
+D 0x305e 0x30be tipo_14_2 Tipo 14, enemigo de Zorax que persigue, 24x16, corrido 4 puntos
+F 0x305e 24
+D 0x30be 0x311e tipo_14_3 Tipo 14, enemigo de Zorax que persigue, 24x16, corrido 6 puntos
+F 0x30be 24
+D 0x311e 0x317e tipo_15_0 Tipo 15, enemigo de Alfard que va y viene botando, 24x16, corrido 0 puntos
+F 0x311e 24
+D 0x317e 0x31de tipo_15_1 Tipo 15, enemigo de Alfard que va y viene botando, 24x16, corrido 2 puntos
+F 0x317e 24
+D 0x31de 0x323e tipo_15_2 Tipo 15, enemigo de Alfard que va y viene botando, 24x16, corrido 4 puntos
+F 0x31de 24
+D 0x323e 0x329e tipo_15_3 Tipo 15, enemigo de Alfard que va y viene botando, 24x16, corrido 6 puntos
+F 0x323e 24
+D 0x329e 0x32fe tipo_16_0 Tipo 16, enemigo de Alfard que va y viene, 24x16, corrido 0 puntos
+F 0x329e 24
+D 0x32fe 0x335e tipo_16_1 Tipo 16, enemigo de Alfard que va y viene, 24x16, corrido 2 puntos
+F 0x32fe 24
+D 0x335e 0x33be tipo_16_2 Tipo 16, enemigo de Alfard que va y viene, 24x16, corrido 4 puntos
+F 0x335e 24
+D 0x33be 0x341e tipo_16_3 Tipo 16, enemigo de Alfard que va y viene, 24x16, corrido 6 puntos
+F 0x33be 24
+D 0x341e 0x347e tipo_17_0 Tipo 17, enemigo de Alfard que da botes, 24x16, corrido 0 puntos
+F 0x341e 24
+D 0x347e 0x34de tipo_17_1 Tipo 17, enemigo de Alfard que da botes, 24x16, corrido 2 puntos
+F 0x347e 24
+D 0x34de 0x353e tipo_17_2 Tipo 17, enemigo de Alfard que da botes, 24x16, corrido 4 puntos
+F 0x34de 24
+D 0x353e 0x359e tipo_17_3 Tipo 17, enemigo de Alfard que da botes, 24x16, corrido 6 puntos
+F 0x353e 24
+D 0x359e 0x35fe tipo_18_0 Tipo 18, enemigo de Alfard que sube ondulando, 24x16, corrido 0 puntos
+F 0x359e 24
+D 0x35fe 0x365e tipo_18_1 Tipo 18, enemigo de Alfard que sube ondulando, 24x16, corrido 2 puntos
+F 0x35fe 24
+D 0x365e 0x36be tipo_18_2 Tipo 18, enemigo de Alfard que sube ondulando, 24x16, corrido 4 puntos
+F 0x365e 24
+D 0x36be 0x371e tipo_18_3 Tipo 18, enemigo de Alfard que sube ondulando, 24x16, corrido 6 puntos
+F 0x36be 24
+D 0x371e 0x377e tipo_19_0 Tipo 19, enemigo de Grisum que va y viene botando, 24x16, corrido 0 puntos
+F 0x371e 24
+D 0x377e 0x37de tipo_19_1 Tipo 19, enemigo de Grisum que va y viene botando, 24x16, corrido 2 puntos
+F 0x377e 24
+D 0x37de 0x383e tipo_19_2 Tipo 19, enemigo de Grisum que va y viene botando, 24x16, corrido 4 puntos
+F 0x37de 24
+D 0x383e 0x389e tipo_19_3 Tipo 19, enemigo de Grisum que va y viene botando, 24x16, corrido 6 puntos
+F 0x383e 24
+D 0x389e 0x38fe tipo_20_0 Tipo 20, enemigo de Grisum que persigue, 24x16, corrido 0 puntos
+F 0x389e 24
+D 0x38fe 0x395e tipo_20_1 Tipo 20, enemigo de Grisum que persigue, 24x16, corrido 2 puntos
+F 0x38fe 24
+D 0x395e 0x39be tipo_20_2 Tipo 20, enemigo de Grisum que persigue, 24x16, corrido 4 puntos
+F 0x395e 24
+D 0x39be 0x3a1e tipo_20_3 Tipo 20, enemigo de Grisum que persigue, 24x16, corrido 6 puntos
+F 0x39be 24
+D 0x3a1e 0x3a7e tipo_21_0 Tipo 21, enemigo de Grisum que va y viene, 24x16, corrido 0 puntos
+F 0x3a1e 24
+D 0x3a7e 0x3ade tipo_21_1 Tipo 21, enemigo de Grisum que va y viene, 24x16, corrido 2 puntos
+F 0x3a7e 24
+D 0x3ade 0x3b3e tipo_21_2 Tipo 21, enemigo de Grisum que va y viene, 24x16, corrido 4 puntos
+F 0x3ade 24
+D 0x3b3e 0x3b9e tipo_21_3 Tipo 21, enemigo de Grisum que va y viene, 24x16, corrido 6 puntos
+F 0x3b3e 24
+D 0x3b9e 0x3bfe tipo_22_0 Tipo 22, enemigo de Grisum que asoma del suelo, 24x16, corrido 0 puntos
+F 0x3b9e 24
+D 0x3bfe 0x3c5e tipo_22_1 Tipo 22, enemigo de Grisum que asoma del suelo, 24x16, corrido 2 puntos
+F 0x3bfe 24
+D 0x3c5e 0x3cbe tipo_22_2 Tipo 22, enemigo de Grisum que asoma del suelo, 24x16, corrido 4 puntos
+F 0x3c5e 24
+D 0x3cbe 0x3d1e tipo_22_3 Tipo 22, enemigo de Grisum que asoma del suelo, 24x16, corrido 6 puntos
+F 0x3cbe 24
+D 0x3d1e 0x3d7e explosion_0 Explosion, 24x16, cuadro 1 de 6
+F 0x3d1e 24
+D 0x3d7e 0x3dde explosion_1 Explosion, 24x16, cuadro 2 de 6
+F 0x3d7e 24
+D 0x3dde 0x3e3e explosion_2 Explosion, 24x16, cuadro 3 de 6
+F 0x3dde 24
+D 0x3e3e 0x3e9e explosion_3 Explosion, 24x16, cuadro 4 de 6
+F 0x3e3e 24
+D 0x3e9e 0x3efe explosion_4 Explosion, 24x16, cuadro 5 de 6
+F 0x3e9e 24
+D 0x3efe 0x3f5e explosion_5 Explosion, 24x16, cuadro 6 de 6
+F 0x3efe 24

@@ -1,0 +1,207 @@
+# Hecho por tools/notas_datos.py
+D 0x9af7 0x9af9 pila_guardada La pila del principio
+F 0x9af7 w1
+D 0x9af9 0x9b53 escenario Del planeta en el que se esta: 40 lineas de llanura, 24 colores del cielo, tres bytes que nadie lee, cinco colores de la llanura, dos que nadie lee y 16 colores del suelo
+F 0x9af9 40,24,3,5,2,8
+D 0x9b53 0x9bad escenario_zorax Lo mismo, de Zorax
+F 0x9b53 40,24,3,5,2,8
+D 0x9bad 0x9c07 escenario_alfard Lo mismo, de Alfard
+F 0x9bad 40,24,3,5,2,8
+D 0x9c07 0x9c61 escenario_grisum Lo mismo, de Grisum
+F 0x9c07 40,24,3,5,2,8
+D 0x9c61 0x9c69 resto_escenario Ocho colores mas, que nadie lee
+F 0x9c61 16
+D 0x9c69 0x9cb1 escenario_cabina La llanura y los colores del suelo de las cabinas
+F 0x9c69 40,24,3,5
+D 0x9cb1 0x9cb3 resto_cabina Dos ceros
+F 0x9cb1 16
+D 0x9cb3 0x9cf3 sprites_vdp Los dos unicos sprites del VDP, de 16x16: el punto de mira y el cilindro puesto
+F 0x9cb3 8
+D 0x9cf3 0x9d03 suelo_corregido El principio del suelo de Zorax, que la busqueda de RAM machaca: 0x990B lo repone
+F 0x9cf3 4
+D 0xa7c0 0xa7c6 cabinas_por_planeta De Alfard, Zorax y Grisum: distancia entre cabinas (en fichas de 16 bytes) y cuantas, contando la plataforma
+F 0xa7c0 2
+D 0xa7c6 0xa7f6 rutinas_por_tipo Tipos 0 a 23. Del 4 al 6 no se mueven
+F 0xa7c6 w8
+D 0xa7f6 0xa802 cuadros_explosion Los seis cuadros de la explosion
+F 0xa7f6 w6
+D 0xa802 0xa80a variables_1 La X de la pantalla, la espera del disparo, uno que nadie usa, la explosion del tanque, la cuenta de objetos, el color y el parpadeo
+F 0xa802 w1,1
+D 0xa80a 0xa81a onda Una vuelta de la onda
+F 0xa80a 16
+D 0xa81a 0xa822 velocidades Las ocho velocidades al azar
+F 0xa81a 8
+D 0xa822 0xa831 escalones_del_salto Lo que sube o baja en cada escalon del salto; los cuatro ultimos, el rebote
+F 0xa822 15
+D 0xa831 0xa832 velocidad La velocidad del tanque partida por dos
+F 0xa831 16
+D 0xa832 0xa83a dibujos_llama Los de la llama: a la derecha y a la izquierda, corta y larga
+F 0xa832 w2
+D 0xa83a 0xa84a dibujos_rodar Los del tanque: cuatro a la derecha y cuatro a la izquierda
+F 0xa83a w4
+D 0xa84a 0xa8ea dibujos_por_tipo Cuatro por tipo, del 3 al 22. Llevan 0x6C0D de mas: las direcciones que tendrian los sprites cargados en 0x839B, no aqui
+F 0xa84a w4
+D 0xa8ea 0xa9ba fichas Trece fichas de 16 bytes: la llama, tres disparos, tres balas, el tanque y cinco enemigos
+F 0xa8ea 16
+D 0xa9ba 0xaa0a fichas_cascotes Cinco cascotes
+F 0xa9ba 16
+D 0xaa0a 0xaa3a fichas_de_sobra Sitio para tres mas, que nadie usa
+F 0xaa0a 16
+D 0xab4f 0xab59 velocidad_cascotes Velocidad en X y en Y de cada uno
+F 0xab4f 2
+D 0xab59 0xab6e caida Lo que caen los cascotes; desde 0xAB5D, tambien los enemigos que se hunden
+F 0xab59 21
+D 0xab6e 0xab76 dibujos_cascote Sus cuatro dibujos
+F 0xab6e w4
+D 0xab76 0xabb6 cascote El cascote, 16x4, corrido 0, 2, 4 y 6 puntos: mascara y dibujo
+F 0xab76 16
+D 0xabb6 0xabbe nacen_objetos Donde nacen los objetos: energia, reloj, cilindro y ayuda
+F 0xabb6 w4
+D 0xabbe 0xabc6 nacen_enemigos Los cuatro enemigos del planeta: 0xC118, 0xC150 y 0xC188 los copian de los tres siguientes
+F 0xabbe w4
+D 0xabc6 0xabce enemigos_alfard Alfard: tipos 15, 16, 17 y 18
+F 0xabc6 w4
+D 0xabce 0xabd6 enemigos_zorax Zorax: tipos 11, 12, 13 y 14
+F 0xabce w4
+D 0xabd6 0xabde enemigos_grisum Grisum: tipos 19, 20, 21 y 22
+F 0xabd6 w4
+D 0xabde 0xabe6 da_cada_objeto Lo que hace cada objeto al recogerla
+F 0xabde w4
+D 0xad17 0xad23 puntos_por_tipo Lo que da cada enemigo, del tipo 11 al 22
+F 0xad17 4
+D 0xaed5 0xaed9 colores_de_cilindro Rojo, verde y blanco, y otra vez blanco
+F 0xaed5 4
+D 0xb09c 0xb09d ultima_ranura La ultima ranura ocupada
+F 0xb09c 16
+D 0xb09d 0xb0a3 ranuras Los seis cilindros que se llevan
+F 0xb09d 6
+D 0xb0a3 0xb0a5 encima_de Encima de la plataforma; delante de una cabina
+F 0xb0a3 1
+D 0xb0ff 0xb100 cuenta_interrupciones Una de cada cuatro
+F 0xb0ff 16
+D 0xb220 0xb226 ayudas La linea que se borra, lo que queda, y las dos ayudas
+F 0xb220 w2,1
+D 0xb30d 0xb315 variables_reloj Las tres cifras, lo que les falta por girar, si corre y cuanto queda parado
+F 0xb30d 3,2,1,w1
+D 0xb3ce 0xb3d0 variables_energia La que queda por quitar y la que hay
+F 0xb3ce 1
+D 0xb3f2 0xb3f3 vidas Las que quedan
+F 0xb3f2 16
+D 0xb474 0xb475 paso_parpadeo Por donde va el parpadeo del marcador
+F 0xb474 16
+D 0xb475 0xb479 colores_marcador Los cuatro colores del adorno del marcador
+F 0xb475 4
+D 0xb479 0xb481 colores_plataforma Los ocho colores de la plataforma en el radar
+F 0xb479 8
+D 0xb481 0xb486 resto_colores Cinco bytes que nadie lee
+F 0xb481 16
+D 0xb4b1 0xb4b2 parpadeo_cilindro El del aviso de cilindro
+F 0xb4b1 16
+D 0xb57a 0xb580 puntos Seis cifras
+F 0xb57a 6
+D 0xb580 0xb581 puntos_de_sobra Uno que nadie usa
+F 0xb580 16
+D 0xb581 0xb586 sumando Lo que se suma: cinco cifras
+F 0xb581 5
+D 0xb586 0xb587 cifra_que_toca La cifra que toca pintar
+F 0xb586 16
+D 0xb587 0xb593 texto_game_over GAME OVER, entre espacios
+F 0xb587 16
+D 0xba8d 0xba94 colores_columna Los de la columna del fondo; sobran dos
+F 0xba8d 7
+D 0xba94 0xba96 sitio_del_fondo Por que punto va el fondo lejano, de 2.048
+F 0xba94 w1
+D 0xba96 0xba98 resto_fondo Dos bytes que nadie usa
+F 0xba96 16
+D 0xba98 0xba99 sitio_del_suelo Por que punto va la franja del suelo
+F 0xba98 16
+D 0xba99 0xbaa3 estrellas La X de las diez estrellas
+F 0xba99 10
+D 0xbc6d 0xbc70 texto_flecha Espacio, flecha y espacio
+F 0xbc6d 16
+D 0xbcce 0xbcf3 textos_menu TECLADO, JOYSTICK, DEFINIR y EMPEZAR. La ultima letra de cada texto lleva el bit 7
+F 0xbcce 9,10,9,9
+D 0xbcf3 0xbd7f textos_teclas Los nombres de las siete teclas, de 20 letras cada uno
+F 0xbcf3 20
+D 0xbd7f 0xbd86 teclas Izquierda O, derecha P, arriba Q, abajo A, disparo espacio, reinicio ESC, pausa STOP: la fila por ocho mas el bit
+F 0xbd7f 7
+D 0xbd86 0xbd87 tecla_de_sobra SELECT: una octava tecla que nadie mira
+F 0xbd86 16
+D 0xbd87 0xbe17 nombres_teclas Dos letras por tecla, en el orden del teclado: 9 filas de 8
+F 0xbd87 16
+D 0xbe17 0xbe18 mandos 0, teclado; 1, palanca
+F 0xbe17 16
+D 0xbfbe 0xbfbf cuenta_luz Para la luz de mayusculas
+F 0xbfbe 16
+D 0xc303 0xc314 textos_planetas ZORAX, ALFARD y GRISUM
+F 0xc303 5,6,6
+D 0xc314 0xc31a texto_fase FASE y la cifra, que pone 0xC22F
+F 0xc314 6
+D 0xc31a 0xc325 texto_flechas Once flechas hacia arriba (la letra = es ese dibujo), que se pintan en negro: 0xB4C2 enciende la que toca
+F 0xc31a 11
+D 0xc325 0xc359 punto_de_mira Trece posiciones: Y, X, dibujo y color
+F 0xc325 4
+D 0xc359 0xc35b velocidad_mira La del punto de mira: X e Y
+F 0xc359 1
+D 0xc35b 0xc367 resto_mira Doce bytes que nadie lee
+F 0xc35b 16
+D 0xc367 0xc36b planetas Destruidos: Zorax, Alfard y Grisum; y en cual se esta
+F 0xc367 1
+D 0xc36b 0xc87f ceros 1.300 ceros que nadie lee
+F 0xc36b 32
+D 0xcb74 0xcb80 sprites_fuera Tres sprites fuera de la pantalla: el dibujo del cilindro y sus colores, rojo oscuro, verde oscuro y gris
+F 0xcb74 4
+D 0xccfb 0xcd02 variables_cabina La plataforma en el radar, los parpadeos, la ranura elegida, la cabina y si esta completa
+F 0xccfb w1,1
+D 0xcd02 0xcd12 ficha_cabina Una ficha para los dibujos de la cabina
+F 0xcd02 16
+D 0xcd12 0xcd30 claves Las tres ranuras de cada una de las diez cabinas
+F 0xcd12 3
+D 0xcefb 0xceff variables_marcas La inicial, el puesto y donde se pinta
+F 0xcefb 1,1,w1
+D 0xcf73 0xcf81 texto_continuara CONTINUARA ...
+F 0xcf73 14
+D 0xcf81 0xcf83 instrucciones or e y xor e
+F 0xcf81 1
+D 0xcf95 0xcf9b rutinas_planeta La que dibuja cada uno
+F 0xcf95 w3
+D 0xd164 0xd168 pasos_recta El paso en diagonal y el recto
+F 0xd164 w2
+D 0xd1b4 0xd1b6 variables_interrupcion Una de cada dos; y quien mueve los efectos
+F 0xd1b4 1
+D 0xd2ff 0xd327 degradados Cinco de ocho colores, para las letras
+F 0xd2ff 8
+D 0xd39b 0xd3a3 puntos_del_byte Los ocho puntos de un byte
+F 0xd39b 8
+D 0xd44a 0xd452 colores_sin_brillo Los del Spectrum en el MSX: negro, azul, rojo, magenta, verde, celeste, amarillo y blanco
+F 0xd44a 8
+D 0xd452 0xd45a colores_con_brillo Los mismos, con brillo
+F 0xd452 8
+D 0xd485 0xd487 semilla El azar
+F 0xd485 w1
+D 0xd53b 0xd53d mandos_leidos Los de ahora y los de antes
+F 0xd53b 1
+D 0xd53d 0xd546 palanca Las nueve posiciones de la palanca, con los bits de las teclas
+F 0xd53d 9
+D 0xd5cd 0xd5d0 variables_ranura Pagina, ranura primaria y secundaria
+F 0xd5cd 1
+D 0xd75c 0xd76a registros_sonido Los catorce del chip
+F 0xd75c 14
+D 0xd76a 0xd770 por_donde_van El efecto de cada canal
+F 0xd76a w3
+D 0xd770 0xd773 que_suena El numero de efecto de cada canal
+F 0xd770 3
+D 0xd773 0xd774 efecto_vacio 0xFF: nada que tocar
+F 0xd773 16
+D 0xd774 0xd790 tabla_efectos Los catorce efectos; el 0, vacio
+F 0xd774 w7
+D 0xd7e2 0xd85a textos_titulos Los titulos: el juego, el programa, los graficos, la musica y las dos casas
+F 0xd7e2 14,26,20,20,20,20
+D 0xd9ea 0xd9f0 variables_musica Por donde va la partitura, su principio, el paso de los efectos y la luz
+F 0xd9ea w2,1
+D 0xd9f0 0xda0e formas_del_volumen Diez pasos por canal
+F 0xd9f0 10
+D 0xda0e 0xda32 canales Tres fichas de doce bytes
+F 0xda0e 12
+D 0xda32 0xda33 resto_final Un byte que nadie lee
+F 0xda32 16

@@ -1,0 +1,124 @@
+# Hecho por tools/notas_datos.py
+B 0x4000 ===== FONDOS, LETRAS, ROTULOS, MUSICA Y EFECTOS =====
+B 0x4000 En la cinta cargan en 0x8E20; 0xCE6F los trae aqui, a la RAM de debajo del BASIC. Los colores van como atributos del Spectrum.
+B 0x71e0 Lo que hay desde aqui es la memoria tal como estaba al grabar la cinta: el programa de una version anterior, en 0xC000-0xCE1F.
+D 0x4000 0x4040 suelo_zorax La franja del suelo de Zorax: 32x16, se repite
+F 0x4000 4
+D 0x4040 0x4080 suelo_alfard La franja del suelo de Alfard: 32x16, se repite
+F 0x4040 4
+D 0x4080 0x40c0 suelo_grisum La franja del suelo de Grisum: 32x16, se repite
+F 0x4080 4
+D 0x40c0 0x43c0 casillas_zorax Las 64 casillas del fondo lejano de Zorax: ocho bytes de dibujo y cuatro atributos del Spectrum, uno por cada color que puede llevar
+F 0x40c0 8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4
+D 0x43c0 0x46c0 casillas_alfard Las 64 casillas del fondo lejano de Alfard: ocho bytes de dibujo y cuatro atributos del Spectrum, uno por cada color que puede llevar
+F 0x43c0 8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4
+D 0x46c0 0x49c0 casillas_grisum Las 64 casillas del fondo lejano de Grisum: ocho bytes de dibujo y cuatro atributos del Spectrum, uno por cada color que puede llevar
+F 0x46c0 8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4,8,4
+D 0x49c0 0x4ec0 mapa_zorax El fondo lejano de Zorax: 256 columnas de cinco casillas, de arriba abajo. Bits 0 a 5, la casilla; 6 y 7, cual de sus colores
+F 0x49c0 5
+D 0x4ec0 0x53c0 mapa_alfard El fondo lejano de Alfard: 256 columnas de cinco casillas, de arriba abajo. Bits 0 a 5, la casilla; 6 y 7, cual de sus colores
+F 0x4ec0 5
+D 0x53c0 0x58c0 mapa_grisum El fondo lejano de Grisum: 256 columnas de cinco casillas, de arriba abajo. Bits 0 a 5, la casilla; 6 y 7, cual de sus colores
+F 0x53c0 5
+D 0x58c0 0x5aa0 letras Las letras, de 8x8: del espacio (0x20) a la 0x5B
+F 0x58c0 8
+D 0x5aa0 0x5aa1 relleno_letras Un cero
+F 0x5aa0 16
+D 0x5aa1 0x5b50 tambor El tambor de cifras: diez de 16 lineas y otra vez el principio del 0, para que al girar no se acabe
+F 0x5aa1 16
+D 0x5b50 0x5c72 dibujo_zeus El rotulo ZEUS de los lados del menu: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 64x32
+F 0x5b50 2,8
+D 0x5c72 0x5e5a dibujo_tablero El tablero de abajo: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 144x24
+F 0x5c72 2,18
+D 0x5e5a 0x5f3d dibujo_zorax Zorax: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 40x40
+F 0x5e5a 2,5
+D 0x5f3d 0x5fcf dibujo_alfard Alfard: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 32x32
+F 0x5f3d 2,4
+D 0x5fcf 0x6007 dibujo_grisum_1 Grisum, la parte de arriba: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 24x16
+F 0x5fcf 2,3
+D 0x6007 0x614d dibujo_grisum_2 Grisum, el resto: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 48x48
+F 0x6007 2,6
+D 0x614d 0x61a0 dibujo_escudo Aviso de invulnerabilidad en la pantallita: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 24x24
+F 0x614d 2,3
+D 0x61a0 0x61f3 dibujo_metralla Aviso de disparo continuo en la pantallita: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 24x24
+F 0x61a0 2,3
+D 0x61f3 0x63ed dibujo_maquina La maquina de la cabina: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 64x56
+F 0x61f3 2,8
+D 0x63ed 0x6413 dibujo_columna La columna de la cabina: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 8x32
+F 0x63ed 2,1
+D 0x6413 0x6559 dibujo_rotulo El rotulo TRACER: alto en lineas, ancho en casillas, dibujo por lineas y atributos del Spectrum. 96x24
+F 0x6413 2,12
+D 0x6559 0x6568 efecto_09 Efecto 9 (no lo pide nadie): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x6559 2
+D 0x6568 0x657b efecto_10 Efecto 10 (no lo pide nadie): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x6568 2
+D 0x657b 0x659a efecto_11 Efecto 11 (la cortina): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x657b 2
+D 0x659a 0x65b3 efecto_05 Efecto 5 (disparo): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x659a 2
+D 0x65b3 0x65cc efecto_06 Efecto 6 (tropezon con una piedra): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x65b3 2
+D 0x65cc 0x65ed efecto_04 Efecto 4 (enemigo destruido): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x65cc 2
+D 0x65ed 0x660e efecto_03 Efecto 3 (dano): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x65ed 2
+D 0x660e 0x6613 efecto_08 Efecto 8 (no lo pide nadie): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x660e 2
+D 0x6613 0x6648 efecto_02 Efecto 2 (recoger, elegir planeta y el tiempo que se hace puntos): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x6613 2
+D 0x6648 0x6659 efecto_07 Efecto 7 (bala enemiga y cambio de letra): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x6648 2
+D 0x6659 0x668a efecto_01 Efecto 1 (el arranque, la entrada en la cabina y la energia que se hace puntos): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x6659 2
+D 0x668a 0x6697 efecto_13 Efecto 13 (mover la marca de la cabina): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x668a 2
+D 0x6697 0x66a6 efecto_12 Efecto 12 (cilindro puesto): volumen, tono, ruido y parte alta del periodo; parte baja. 0xFF, fin
+F 0x6697 2
+D 0x66a6 0x66a8 relleno_efectos Dos 0xFF
+F 0x66a6 16
+D 0x66a8 0x66f8 marcas Las nueve mejores marcas: seis cifras y tres iniciales cada una. A la novena le falta un byte: su tercera inicial es el primero de la partitura
+F 0x66a8 9
+D 0x66f8 0x6738 partitura La musica, por filas: lo que toca cada canal y la forma del volumen. Acaba en 0xFFFF
+F 0x66f8 w4
+D 0x6738 0x676b notas_6738 Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: A4, A5, A6, A7
+F 0x6738 3
+D 0x676b 0x678f notas_676b Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: A1, A2, A3
+F 0x676b 3
+D 0x678f 0x6798 notas_678f Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: B1, B4
+F 0x678f 3
+D 0x6798 0x67a1 notas_6798 Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: B2, B5
+F 0x6798 3
+D 0x67a1 0x67aa notas_67a1 Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: B3, B6
+F 0x67a1 3
+D 0x67aa 0x67b3 notas_67aa Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: B7
+F 0x67aa 3
+D 0x67b3 0x67d4 notas_67b3 Notas: interrupciones que dura y periodo; 0xFF, fin. Ninguna fila la pide: no suena
+F 0x67b3 3
+D 0x67d4 0x680a notas_67d4 Notas: interrupciones que dura y periodo; 0xFF, fin. Ninguna fila la pide: no suena
+F 0x67d4 3
+D 0x680a 0x682e notas_680a Notas: interrupciones que dura y periodo; 0xFF, fin. Ninguna fila la pide: no suena
+F 0x680a 3
+D 0x682e 0x6837 notas_682e Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: C1, C4
+F 0x682e 3
+D 0x6837 0x6840 notas_6837 Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: C2, C5
+F 0x6837 3
+D 0x6840 0x6849 notas_6840 Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: C3, C6
+F 0x6840 3
+D 0x6849 0x6852 notas_6849 Notas: interrupciones que dura y periodo; 0xFF, fin. Canal y fila: C7
+F 0x6849 3
+D 0x6852 0x6873 notas_6852 Notas: interrupciones que dura y periodo; 0xFF, fin. Ninguna fila la pide: no suena
+F 0x6852 3
+D 0x6873 0x68a9 notas_6873 Notas: interrupciones que dura y periodo; 0xFF, fin. Ninguna fila la pide: no suena
+F 0x6873 3
+D 0x68a9 0x68cd notas_68a9 Notas: interrupciones que dura y periodo; 0xFF, fin. Ninguna fila la pide: no suena
+F 0x68a9 3
+D 0x68cd 0x68eb volumen_1 La forma del volumen de las filas 4 a 7: diez pasos por canal
+F 0x68cd 10
+D 0x68eb 0x6909 volumen_2 La forma del volumen de las filas 1 a 3: diez pasos por canal
+F 0x68eb 10
+D 0x6909 0x71e0 relleno_repetido Sobras: 48 bytes repetidos 47 veces. No los lee nadie
+F 0x6909 1,48
+D 0x71e0 0x7400 resto_de_otra_version Sobras: un trozo del programa de otro montaje, el que ocupaba 0xC000-0xC21F. No lo lee ni lo ejecuta nadie; en 0x7300, 0xC966 guarda la llanura mientras se esta en una cabina
+F 0x71e0 16
+D 0x7400 0x8000 bufer El bufer de la pantalla: 96 lineas de 32 bytes. En la cinta trae mas programa del otro montaje (0xC220-0xCE1F), que se borra al pintar
+F 0x7400 16

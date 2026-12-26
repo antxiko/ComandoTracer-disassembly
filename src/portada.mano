@@ -1,0 +1,50 @@
+B 0x9c40 ===== LA PANTALLA DE CARGA =====
+B 0x9c40 El primer BIN de la cinta. BLOAD"CAS:",R lo deja en 0x9C40 y salta a 0xB740.
+D 0x9c40 0xb440 dibujo 256x192: 6.144 bytes, casilla a casilla
+F 0x9c40 8
+D 0xb440 0xb740 colores Un atributo del Spectrum por casilla
+F 0xb440 32
+L 0xb740 pinta_la_portada La direccion de arranque
+b740 espera al borrado de la pantalla
+b743 el puerto del VDP
+b745 registro 1: imagen apagada
+b74d VRAM 0x0000 para escribir: los dibujos
+b754 HL y DE hacen de direccion de VRAM
+b758 el dibujo
+b75b 6.144 bytes
+L 0xb75e portada_dibujo
+= b75e un byte|a la VRAM|el siguiente|||hasta acabarlos
+b769 VRAM 0x2000 para escribir: los colores
+b770 768 casillas; C ya es 0
+L 0xb772 portada_colores
+b772 un atributo
+b773 en colores del MSX
+b776 ocho lineas del mismo color
+L 0xb778 portada_ocho_lineas
+b77e la casilla siguiente
+b786 VRAM 0x1800 para escribir: los nombres
+b78d otra vez 768
+b78f desde el 0
+L 0xb790 portada_nombres
+b793 el siguiente
+b79a otro borrado
+b79e registro 1: imagen encendida, sprites de 16x16
+b7a6 registro 7: borde negro
+b7ae vuelve al BASIC
+L 0xb7b0 color_del_spectrum E, un atributo; devuelve en A el color del MSX
+b7b3 la tinta
+b7b8 el brillo
+b7bd con brillo
+L 0xb7c3 tinta_sin_brillo
+L 0xb7c6 tinta
+b7c7 a la mitad alta
+b7d1 el papel
+b7da el brillo
+L 0xb7e5 papel_sin_brillo
+L 0xb7e8 papel
+b7ea los junta
+D 0xb7ee 0xb7f6 colores_sin_brillo Los del Spectrum en el MSX
+F 0xb7ee 8
+D 0xb7f6 0xb7fe colores_con_brillo Los mismos, con brillo
+F 0xb7f6 8
+D 0xb7fe 0xb7ff resto Un byte de mas, que nadie lee
